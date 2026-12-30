@@ -1,4 +1,4 @@
-const V='plongee-v295';
+const V='plongee-v296';
 // Tuiles de carte déjà affichées : cache séparé, gardé d'une version à l'autre.
 const TUILES='plongee-tuiles-1',TMAX=600,TAGE=7*864e5;
 // Voix enregistrée (dépôts voix-1 à voix-3) : d'abord les packs choisis par la personne (jamais raccourcis), sinon les 800 dernières phrases écoutées, environ 7 Mo
@@ -53,7 +53,8 @@ self.addEventListener('fetch',e=>{
   if(isTile(u)){if(e.request.mode==='cors')e.respondWith(tuile(e));return}
   // Une adresse en « ?pack » passe tout droit : la page remplit elle-même un pack
   if(VOIX.test(u.href)){if(e.request.mode==='cors'&&!e.request.headers.has('range'))e.respondWith(son(e));return}
-  if(u.origin!==location.origin)return;
+  // L'ancienne adresse de l'app et les dépôts de voix ont la même origine : ne rien garder deux fois
+  if(u.origin!==location.origin||/^\/voix-\d\//.test(u.pathname))return;
   // Son lu par morceaux (Safari) : directement par le réseau, une réponse entière du cache serait refusée
   if(e.request.headers.has('range'))return;
   if(e.request.mode==='navigate')e.waitUntil(menage().catch(()=>{}));
