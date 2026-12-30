@@ -1,4 +1,4 @@
-const V='plongee-v267';
+const V='plongee-v268';
 // Tuiles de carte déjà affichées : cache séparé, gardé d'une version à l'autre.
 const TUILES='plongee-tuiles-1',TMAX=1200,TAGE=7*864e5;
 // Voix enregistrée : seulement les phrases déjà écoutées
