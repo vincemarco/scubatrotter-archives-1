@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://ibasemaps-api.arcgis.com https://geoservices.wallonie.be https://upload.wikimedia.org https://thumb.wikimedia.org https://scubatrotter-photos.scubatrotter.workers.dev; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum https://ibasemaps-api.arcgis.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://commons.wikimedia.org https://api.met.no https://wmts.marine.copernicus.eu https://tiles.openfreemap.org https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://scubatrotter-avis.scubatrotter.workers.dev https://scubatrotter-decouvrir.scubatrotter.workers.dev https://scubatrotter-photos.scubatrotter.workers.dev; font-src 'self'; media-src 'self' blob: data:; worker-src 'self' blob:; child-src blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* Adresse : DMV = ancienne, DMN = nouvelle, DMO = 1 quand la nouvelle répond. Une personne sans rien à l'ancienne adresse passe directement à la nouvelle, avec son lien. */
+const DMV='https://vincemarco.github.io',DMN='https://scubatrotter.com',DMO=0,DMI=location.hash,DMW=window.open.bind(window);   // DMW : l'app remplace window.open par sa propre fonction open
+if(DMO&&location.hostname===DMV.slice(8)&&navigator.onLine&&navigator.standalone!==true&&!matchMedia('(display-mode: standalone)').matches){let n=0;try{n=localStorage.length}catch(e){}if(!n)location.replace(DMN+'/'+location.hash)}</script>
 <title>ScubaTrotter</title>
 <meta name="description" content="Trouve ta prochaine plongée : carrières, lacs, mers, épaves et grottes, avec accès, trajet et sécurité pour chaque site.">
 <meta property="og:type" content="website">
@@ -332,6 +335,16 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 #fondM .rga{display:flex;align-items:center;width:100%;min-height:46px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;padding:0}
 #fondM .rga::after{content:'';margin-left:auto;width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:4px}
 /* Première ouverture */
+/* Déménagement */
+#dmg{border:0;border-radius:22px;box-sizing:border-box;padding:22px 22px 18px;width:min(400px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#dmg::backdrop{background:rgba(5,25,38,.55)}#dmg h2{font-size:24px;line-height:1.2;margin:10px 0}#dmg h2:focus{outline:0}#dmg>svg,#dmg>.pfav{display:block;margin:0 auto}
+#dmg p{margin:0 0 14px;font-size:17px;line-height:1.45}#dmg p.dmn{font-size:15px;color:var(--mute);margin:14px 0 6px}
+#dmg button{width:100%;min-height:52px;border:0;border-radius:14px;background:#0b5f86;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}#dmg button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#dmg button.dml{background:none;color:var(--ink);font-size:15px;font-weight:700;min-height:44px;text-decoration:underline}
+#dmg .dmo{list-style:none;counter-reset:e;margin:0;padding:0;text-align:left}#dmg .dmo li{counter-increment:e;position:relative;padding:0 0 16px 44px}#dmg .dmo li::before{content:counter(e);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:800;display:grid;place-items:center}#dmg .dmo li.ok::before{content:"✓";background:#1d7a46;color:#fff}
+#dmg .dmo b{display:block;font-size:17px;line-height:1.45}#dmg .dmo span{display:block;font-size:15.5px;line-height:1.4;color:var(--mute)}#dmg .dmo button{min-height:46px;font-size:16px;margin-top:8px}
+[data-coul=dalt] #dmg button:not(.dml){background:var(--pri)}[data-contr=fort] #dmg :is(p.dmn,.dmo span){color:var(--ink)}
+[data-txt=grand] #dmg{zoom:1.12;width:min(400px,calc((100vw - 24px)/1.12));max-height:calc((100dvh - 24px)/1.12)}[data-txt=max] #dmg{zoom:1.25;width:min(400px,calc((100vw - 24px)/1.25));max-height:calc((100dvh - 24px)/1.25)}
 #bvn{border:0;border-radius:22px;padding:26px 22px 20px;max-width:min(380px,calc(100vw - 32px));background:var(--card);color:var(--ink);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 #bvn::backdrop{background:rgba(5,25,38,.55)}#bvn img{width:68px;height:68px;border-radius:16px}
 #bvn h2{font-size:24px;line-height:1.2;margin:12px 0 10px}#bvn p{margin:0 0 12px;font-size:17px;line-height:1.45}#bvn p.bvs{color:var(--mute);font-size:15.5px}
@@ -8575,10 +8588,11 @@ $('#myv').addEventListener('keydown',e=>{const k=e.target.dataset&&e.target.data
 // ---------- Sauvegarde des profils, photos et signatures
 const b64B=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
 async function mAll(ph){const l=await jrTx('readonly',(s,out)=>{const r=s.getAll();r.onsuccess=()=>out(r.result)}),ids=new Set(readLog().map(x=>x.id)),out=[];for(const m of l){if(!ids.has(m.id))continue;const o={};if(m.pr)o.pr=m.pr;if(m.sg)o.sg=m.sg;if(ph&&m.ph&&m.ph.length)o.ph=await Promise.all(m.ph.map(b64B));if(Object.keys(o).length)out.push(JSON.stringify(m.id)+':'+JSON.stringify(o))}return out}
+const b64D=u=>{const s=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:u.slice(5,u.indexOf(';'))})};
 const IMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
 function prClean(p){if(!p||!Array.isArray(p.t)||!Array.isArray(p.z)||p.t.length!==p.z.length||p.t.length<3||p.t.length>2000||![...p.t,...p.z].every(v=>typeof v==='number'&&isFinite(v)&&v>=0))return null;const o={t:p.t,z:p.z};if(Array.isArray(p.w)&&p.w.length===p.t.length)o.w=p.w.map(v=>typeof v==='number'&&isFinite(v)?v:null);if(Array.isArray(p.c)&&p.c.length===p.t.length){o.c=p.c.map(v=>typeof v==='number'&&v>0&&v<150?v:0);const k=p.k||{};if(o.c.some(Boolean))o.k={z:Math.max(...o.c),m:+k.m>0&&+k.m<600?Math.round(+k.m):0};else delete o.c}return o}
 // got = plongées prises dans le fichier (nouvelles ou plus récentes) ; pour les autres, on ajoute seulement ce qui manque ici.
-async function mRestore(media,ids,got){const st=new Map();for(const id of ids){const m=media&&typeof media==='object'&&Object.prototype.hasOwnProperty.call(media,id)?media[id]:null;let pr=null,sg=null;const ph=[];if(m&&typeof m==='object'){pr=prClean(m.pr);if(typeof m.sg==='string'&&m.sg.length<4e5&&IMG.test(m.sg))sg=m.sg;for(const u of(Array.isArray(m.ph)?m.ph:[]).slice(0,20))if(typeof u==='string'&&IMG.test(u))ph.push(await(await fetch(u)).blob())}
+async function mRestore(media,ids,got){const st=new Map();for(const id of ids){const m=media&&typeof media==='object'&&Object.prototype.hasOwnProperty.call(media,id)?media[id]:null;let pr=null,sg=null;const ph=[];if(m&&typeof m==='object'){pr=prClean(m.pr);if(typeof m.sg==='string'&&m.sg.length<4e5&&IMG.test(m.sg))sg=m.sg;for(const u of(Array.isArray(m.ph)?m.ph:[]).slice(0,20))if(typeof u==='string'&&IMG.test(u))ph.push(b64D(u))}
 const n=got.has(id),o=await mUpd(id,o=>{if(pr&&(n||!o.pr))o.pr=pr;if(sg&&(n||!o.sg))o.sg=sg;if(ph.length&&(n||!(o.ph&&o.ph.length)))o.ph=ph});st.set(id,[!!o.pr,o.ph?o.ph.length:0])}
 saveLog(a=>a.forEach(y=>{const v=st.get(y.id);if(!v)return;if(v[0])y.pr=1;else delete y.pr;if(v[1])y.ph=v[1];else delete y.ph}))}
 // ---------- Sauvegarde dans un fichier (carnet, listes, voyages, sites perso ; jamais le domicile ni les adresses)
@@ -8586,30 +8600,91 @@ const bakTrip=t=>{const d=t&&t.pl&&t.pl.c&&t.pl.c.dep;if(!d||(d.k!=='home'&&d.k!
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const bakCard=()=>{const t=ls('sauv','');return`<section class="card"><h3>💾 Sauvegarde</h3><p>Carnet, photos, listes, voyages, sorties, sites perso et profil sont seulement sur cet appareil. Garde une copie dans un fichier, pour un nouveau téléphone ou si les données du navigateur sont effacées.</p>${IOS&&navigator.standalone!==true?'<p><b>Sur iPhone et iPad :</b> ajoute l\'app à l\'écran d\'accueil avant de remplir ton carnet. Sinon Safari peut effacer ces données après 7 jours sans visite.</p>':''}<p>${t?'Dernière sauvegarde : '+esc(lgDt(t))+'.':'Pas encore de sauvegarde.'}</p><div class="act"><button type="button" data-lg="exp">Enregistrer un fichier</button>${LOG.some(x=>x.ph)?'<button type="button" data-lg="expl">Sans les photos</button>':''}<button type="button" data-lg="imp">Restaurer un fichier</button></div></section>`};
 const bakRedraw=()=>{if($('#myv').hidden)return;if($('#myv [data-lg=lists]'))drawLog();else if($('#myv [data-a=backup]'))drawMy()};
-async function bakExport(ph=true){const o={app:'sites-plongee',v:2,le:today(),carnet:readLog(),plonges:MY.done,afaire:Object.keys(MY.todo),voyages:MY.trips.map(bakTrip),perso:PERSO,alias:readAl(),jeu:JE,...(pfPlein(PF)?{profil:PF}:{}),...(AM.a.length||AM.k?{amis:AM}:{}),...(PS.length?{sorties:PS}:{}),...phoBak(),...ptBak(),...dcBak()};
-const nom='sites-plongee-'+today()+'.json',md=await mAll(ph).catch(()=>null);if(!md)toast('Profils et photos illisibles : absents du fichier');const f=new File([JSON.stringify(o).slice(0,-1),',"media":{',(md||[]).join(','),'}}'],nom,{type:'application/json'}),ok=()=>{ss('sauv',today());bakRedraw()};
-if(IOS&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});ok();return}catch(e){if(e.name==='AbortError')return}}
-const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);ok();toast('Fichier enregistré : '+nom)}
+const bakTout=()=>({app:'sites-plongee',v:2,le:today(),carnet:readLog(),plonges:MY.done,afaire:Object.keys(MY.todo),voyages:MY.trips.map(bakTrip),perso:PERSO,alias:readAl(),jeu:JE,...(pfPlein(PF)?{profil:PF}:{}),...(AM.a.length||AM.k?{amis:AM}:{}),...(PS.length?{sorties:PS}:{}),...phoBak(),...ptBak(),...dcBak()});
+const bakObj=async()=>({...bakTout(),dm:dmLit(),media:JSON.parse('{'+(await mAll(true)).join(',')+'}')});
+// dm = déménagement : le fichier emporte aussi les réglages et le domicile, absents d'une sauvegarde ordinaire. Répond vrai quand le fichier est enregistré
+async function bakExport(ph=true,dm=false){const o={...bakTout(),...(dm?{dm:dmLit()}:{})};
+const nom=(dm?'scubatrotter-mes-affaires-':'sites-plongee-')+today()+'.json',md=await mAll(ph).catch(()=>null);if(!md)toast('Profils et photos illisibles : absents du fichier');const f=new File([JSON.stringify(o).slice(0,-1),',"media":{',(md||[]).join(','),'}}'],nom,{type:'application/json'}),ok=()=>{ss('sauv',today());bakRedraw()};
+if(IOS&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});ok();return true}catch(e){if(e.name==='AbortError')return}}
+const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);ok();toast('Fichier enregistré : '+nom);return true}
 function bakPick(){pickFile('.json,application/json',async f=>{let o=null;try{if(f.size<5e8)o=JSON.parse(await f.text())}catch(e){}if(!o||o.app!=='sites-plongee'){toast('Ce fichier n\'est pas une sauvegarde de l\'app');return}bakAsk(o)})}
 const strs=a=>(Array.isArray(a)?a:[]).filter(n=>typeof n==='string'&&n).map(n=>n.slice(0,120));
 const objs=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.entries(o):[];
 function bakLog(a){const T={l:120,p:40,o:120,tm:5,gz:40,bu:300,vi:40,no:2000,cf:40,co:40,eq:300,gu:80},D=['d','da','du','tw','ta','p1','p2','cy','la','lo','le','nb','dc'];return(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&x.n&&/^\d{4}-\d\d-\d\d$/.test(x.dt)).map(x=>{const y={id:String(x.id).slice(0,40),n:String(x.n).slice(0,120),dt:x.dt,m:+x.m||0};for(const k in T)if(x[k])y[k]=String(x[k]).slice(0,T[k]);D.forEach(k=>{if(x[k]!=null&&isFinite(+x[k]))y[k]=+x[k]});if(x.u)y.u=1;const sp=(Array.isArray(x.sp)?x.sp:[]).filter(n=>typeof n==='string'&&n.trim()).slice(0,40).map(n=>n.slice(0,60)),g=x.sg;if(sp.length)y.sp=sp;const bt=(Array.isArray(x.bt)?x.bt:[]).filter(b=>b&&typeof b==='object').slice(0,8).map(b=>{const c={};['r','nm','v','mt','g','p1','p2'].forEach(k=>{if(b[k]==null||b[k]==='')return;if(['v','p1','p2'].includes(k)){if(isFinite(+b[k]))c[k]=+b[k]}else c[k]=String(b[k]).slice(0,40)});return c});if(bt.length)y.bt=bt;if(Array.isArray(x.pa))y.pa=x.pa.filter(q=>q&&+q.z>=1&&+q.z<=150&&+q.m>=1&&+q.m<=600).slice(0,12).map(q=>({z:+q.z,m:Math.round(+q.m)}));if(g&&g.n&&/^\d{4}-\d\d-\d\d$/.test(g.le)){y.sg={n:String(g.n).slice(0,80),q:String(g.q||'').slice(0,40),le:g.le,h:String(g.h||'').slice(0,60)};if(g.k)y.sg.k=String(g.k).slice(0,40)}return y})}
-function bakAsk(o){const lg=bakLog(o.carnet),tr=(Array.isArray(o.voyages)?o.voyages:[]).filter(t=>t&&t.name),ps=Array.isArray(o.perso)?o.perso:[],dn=objs(o.plonges),td=strs(o.afaire);
-const desc=[[lg,'plongée au carnet','plongées au carnet'],[dn,'site plongé','sites plongés'],[td,'site à faire','sites à faire'],[tr,'voyage'],[ps,'site perso','sites perso']].filter(x=>x[0].length).map(([a,s,p])=>pl(a.length,s,p)).concat(o.profil&&pfPlein(pfClean(o.profil))?['ton profil']:[]).join(', ');
-const bx=$('#impb');bx.innerHTML=`<p><b>Restaurer cette sauvegarde${/^\d{4}-\d\d-\d\d$/.test(o.le)?' du '+esc(lgDt(o.le)):''} ?</b><br>${esc(desc||'Sauvegarde vide')}.<br>Elle s'ajoute à ce qui est déjà sur cet appareil, rien n'est effacé.</p><div><button type="button" id="impNo">Annuler</button><button type="button" class="ok" id="impOk">Restaurer</button></div>`;bx.hidden=false;
+const bakPar=o=>{const lg=bakLog(o.carnet),tr=(Array.isArray(o.voyages)?o.voyages:[]).filter(t=>t&&t.name),ps=Array.isArray(o.perso)?o.perso:[],dn=objs(o.plonges),td=strs(o.afaire);return{lg,tr,ps,dn,td}};
+const bakDesc=o=>{const{lg,tr,ps,dn,td}=bakPar(o);return[[lg,'plongée au carnet','plongées au carnet'],[dn,'site plongé','sites plongés'],[td,'site à faire','sites à faire'],[tr,'voyage'],[ps,'site perso','sites perso']].filter(x=>x[0].length).map(([a,s,p])=>pl(a.length,s,p)).concat(o.profil&&pfPlein(pfClean(o.profil))?['ton profil']:[]).map(x=>`<span>${esc(x)}</span>`).join(', ')};
+function bakAsk(o){const desc=bakDesc(o),bx=$('#impb');bx.innerHTML=`<p><b>Restaurer cette sauvegarde${/^\d{4}-\d\d-\d\d$/.test(o.le)?' du '+esc(lgDt(o.le)):''} ?</b><br>${desc||'Sauvegarde vide'}.<br>Elle s'ajoute à ce qui est déjà sur cet appareil, rien n'est effacé.</p><div><button type="button" id="impNo">Annuler</button><button type="button" class="ok" id="impOk">Restaurer</button></div>`;bx.hidden=false;
 $('#impNo').onclick=()=>{bx.hidden=true};
-$('#impOk').onclick=async()=>{bx.hidden=true;const got=new Set();
+$('#impOk').onclick=()=>{bx.hidden=true;bakFait(o)}}
+// di = passage direct depuis l'ancienne adresse : sans message ni rechargement, répond vrai si tout est rangé
+async function bakFait(o,di){const{lg,tr,ps,dn,td}=bakPar(o),got=new Set();
 // Même plongée des deux côtés : la version modifiée en dernier est gardée.
-if(!saveLog(a=>lg.forEach(x=>{const j=a.findIndex(y=>y.id===x.id);if(j<0){a.push(x);got.add(x.id)}else if(x.m>(a[j].m||0)){a[j]=o.v>1?x:{...a[j],...x};got.add(x.id)}})))return;
-try{await mRestore(o.media,lg.map(x=>x.id),got)}catch(e){toast('Profils et photos non restaurés')}
+if(!saveLog(a=>lg.forEach(x=>{const j=a.findIndex(y=>y.id===x.id);if(j<0){a.push(x);got.add(x.id)}else if(x.m>(a[j].m||0)){a[j]=o.v>1?x:{...a[j],...x};got.add(x.id)}})))return false;
+try{await mRestore(o.media,lg.map(x=>x.id),got)}catch(e){if(di)return false;toast('Profils et photos non restaurés')}
 dn.forEach(([n,d])=>{if(!MY.done[n])MY.done[n]=String(d).slice(0,10)});td.forEach(n=>{if(!MY.done[n]&&!LGN.has(n))MY.todo[n]=1});
 tr.forEach(t=>{const it=objs(t.items),id=String(t.id||'').slice(0,40),e=id&&MY.trips.find(x=>x.id===id);if(e)it.forEach(([n,v])=>{e.items[n]=!!(e.items[n]||v)});else{const pl=plClean(t.pl);MY.trips.push({id:id||newId(),name:String(t.name).slice(0,40),items:Object.fromEntries(it.map(([n,v])=>[n,!!v])),...(pl?{pl}:{}),...(t.rs&&typeof t.rs==='object'?{rs:Object.fromEntries(['p','l','t'].map(k=>[k,t.rs[k]?1:0]))}:{})})}});
 const al=readAl();objs(o.alias).forEach(([k,v])=>{if(!(k in al)&&(v===0||typeof v==='string'))al[k]=v});ss(ALK,JSON.stringify(al));
 amRest(o.amis);phoRest(o.photosLieu);ptRest(o.proteger);dcRest(o.decouvrir);jeRest(o.jeu);
 if(o.profil){const q=pfClean(o.profil);if(pfPlein(q)&&(!pfPlein(PF)||q.m>PF.m)){PF=q;ecEcrit(PFK,PF)}}
 psClean(o.sorties).forEach(x=>{if(!PS.some(y=>y.id===x.id||y.d===x.d&&y.s===x.s))PS.push(x)});if(PS.length)psSave();
-saveMy();const dg=dcGarde(1);if(addPerso(ps)||dg){savePerso();toast('Restauré : rechargement…');setTimeout(()=>location.reload(),700);return}
-S.forEach(refreshPin);render();bakRedraw();toast('Sauvegarde restaurée')}}
+saveMy();const dg=dcGarde(1),np=addPerso(ps),nr=dmPose(o.dm,di);if(np||dg)savePerso();if(di)return true;if(np||dg||nr){toast('Restauré : rechargement…');setTimeout(()=>location.reload(),700);return}
+S.forEach(refreshPin);render();bakRedraw();toast('Sauvegarde restaurée')}
+// ---------- Déménagement : https://vincemarco.github.io -> https://scubatrotter.com
+// Le carnet, les photos et les réglages appartiennent à une adresse. L'ancienne adresse reste ouverte (elle ne redirige jamais d'elle-même une personne qui y a des affaires) et propose de tout emporter :
+// - navigateur, Android, ordinateur : la nouvelle adresse est ouverte, les deux pages se parlent (postMessage, origines vérifiées des deux côtés) ;
+// - app installée sur iPhone : son stockage est à part de celui de Safari, donc par un fichier.
+// DMO (dans l'en-tête) = 1 seulement quand la nouvelle adresse répond. Rien n'est effacé à l'ancienne adresse.
+const DMK=['home','ori','oriAd','oriAdR','zone','unites','langue','lang','fond','centres','ask-voix','frequentation-ok','frequentation-moi-v1','binome-v1','sauv','explorateur-v1','rendezvous-v1','plongee-etat-moi-v1','plongee-etat-non','plongee-fiche-moi-v1','plongee-fiche-vu-v1','plongee-photos-utiles-v1','plongee-photos-pause-v1','photos-controle',...Object.keys(MODES).map(k=>'mode-'+k)];
+const dmLit=()=>{const o={};DMK.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o[k]=v}catch(e){}});return o};
+// Un fichier peut venir de n'importe qui : seulement les clés connues, et aucun texte qui pourrait devenir du code dans la page
+const dmSain=v=>{if(/^[\w.-]{0,80}$/.test(v))return true;try{const f=x=>typeof x==='string'?!/[<>"]/.test(x):x&&typeof x==='object'?Object.entries(x).every(([k,y])=>f(k)&&f(y)):true;return f(JSON.parse(v))}catch(e){return false}};
+function dmPose(o,sur){let n=0;if(!o||typeof o!=='object')return 0;DMK.forEach(k=>{const v=Object.hasOwn(o,k)?o[k]:null;if(typeof v!=='string'||v.length>3e5||!sur&&!dmSain(v))return;try{if(localStorage.getItem(k)===null){localStorage.setItem(k,v);n++}}catch(e){}});return n}
+const DMA=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let dmW=null,dmT=0;
+const dmEcran=h=>{let d=$('#dmg');if(!d){document.body.insertAdjacentHTML('beforeend','<dialog id="dmg" aria-labelledby="dmT"></dialog>');d=$('#dmg');d.addEventListener('click',dmClic);d.addEventListener('close',()=>{clearTimeout(dmT);d.remove()})}
+d.innerHTML=pfAv(PF.av,96)+h;if(!d.open)d.showModal();d.scrollTop=0;$('#dmT').focus({preventScroll:true})};
+const dmB=(a,t,c='')=>`<button type="button" data-dm="${a}" class="${c}">${t}</button>`;
+const dmAcc=()=>IOS&&navigator.standalone===true?dmFich(0):dmEcran(ls('demenage','')?`<h2 id="dmT" tabindex="-1">L'app a déménagé</h2><p>Tes affaires sont déjà à la nouvelle adresse : scubatrotter.com.</p>${dmB('va','Ouvrir scubatrotter.com')}${DMA?'<p class="dmn">L\'ancienne icône ouvre encore l\'ancienne adresse. Installe la nouvelle, puis supprime l\'ancienne.</p>':''}${dmB('go','Recommencer le transfert','dml')}${dmB('non','Rester ici pour l\'instant','dml')}`
+:`<h2 id="dmT" tabindex="-1">L'app a déménagé</h2><p>Elle habite maintenant à scubatrotter.com. Ton carnet, tes photos, tes listes, ton avatar et tes bulles viennent avec toi.</p>${dmB('go','Emporter mes affaires')}<p class="dmn">Rien n'est effacé ici. Mais cette ancienne adresse ne reçoit plus les nouveautés ni les corrections des fiches.</p>${dmB('non','Rester ici pour l\'instant','dml')}`);
+// Par un fichier : app installée sur iPhone, ou passage direct impossible
+const dmFich=ko=>{const f=ls('demenage-f','');dmEcran(`<h2 id="dmT" tabindex="-1">L'app a déménagé</h2><p>${ko?'Le passage direct n\'a pas marché. Emporte tes affaires avec un fichier, en trois étapes.':'Elle habite maintenant à scubatrotter.com. Emporte tes affaires en trois étapes.'}</p>
+<ol class="dmo"><li${f?' class="ok"':''}><b>Enregistre tes affaires</b>${IOS?'<span>Choisis « Enregistrer dans Fichiers ».</span>':''}${dmB('fic',f?'Enregistrer à nouveau':'Enregistrer le fichier')}</li>
+<li><b>Installe la nouvelle app</b><span>${IOS?'Ouvre scubatrotter.com dans Safari, touche Partager, puis « Sur l\'écran d\'accueil ».':'Ouvre scubatrotter.com dans ton navigateur.'}</span>${dmB('cop','Copier l\'adresse')}</li>
+<li><b>Retrouve tes affaires</b><span>Dans la nouvelle app, touche « Récupérer mes affaires » et choisis le fichier.</span></li></ol>
+<p class="dmn">Garde l'ancienne app jusque-là. Le fichier contient aussi ton domicile : ne le donne à personne.</p>${dmB('non','Rester ici pour l\'instant','dml')}`)};
+async function dmClic(e){const b=e.target.closest('[data-dm]');if(!b)return;const a=b.dataset.dm,d=$('#dmg');
+if(a==='non')d.close();else if(a==='va')location.href=DMN+'/';
+else if(a==='cop')navigator.clipboard?.writeText(DMN+'/').then(()=>toast('Adresse copiée')).catch(()=>toast(DMN.slice(8)));
+else if(a==='fic'){b.disabled=true;const r=await bakExport(true,true);if(r)ss('demenage-f',today());if($('#dmg'))dmFich(0)}
+else if(a==='go'){dmW=DMW(DMN+'/#demenage','_blank');dmEcran(`<h2 id="dmT" tabindex="-1">On emporte tes affaires…</h2><p role="status">Ne ferme pas cette page.</p>`);clearTimeout(dmT);dmT=setTimeout(()=>dmFich(1),dmW?25000:0)}
+else if(a==='fin'){history.replaceState(null,'',location.pathname+dmH);location.reload()}}
+// Côté ancienne adresse : répond seulement à la page qu'on vient d'ouvrir, et seulement si c'est la nouvelle adresse
+let dmO=null,dmH='';
+const dmBrut=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('demenage'))o[k]=localStorage.getItem(k)}return o};
+const dmAnc=e=>{if(e.origin!==DMN||!dmW||e.source!==dmW||!e.data)return;
+if(e.data.dm==='pret'&&!dmO){clearTimeout(dmT);dmT=setTimeout(()=>dmFich(1),180000);dmO=bakObj(true,true).then(o=>dmW.postMessage({dm:'tout',o,h:dmH,br:dmBrut()},DMN)).catch(()=>{dmO=null;dmFich(1)})}
+else if(e.data.dm==='fait'){clearTimeout(dmT);dmO=null;ss('demenage',today());dmEcran(`<h2 id="dmT" tabindex="-1">C'est fait, tout est arrivé !</h2><p>Maintenant, ouvre toujours scubatrotter.com. Tu peux fermer cette page.</p>${DMA?'<p class="dmn">L\'ancienne icône ouvre encore l\'ancienne adresse. Installe la nouvelle, puis supprime l\'ancienne.</p>':''}`)}
+else if(e.data.dm==='rate'){dmO=null;dmFich(1)}};
+// Côté nouvelle adresse : reçoit, range, relit ce qui est rangé, puis confirme
+const dmNouv=()=>{const op=window.opener;try{history.replaceState(null,'',location.pathname)}catch(e){}
+if(!op){bvn();return}
+let n=0,ok=0;dmEcran(`<h2 id="dmT" tabindex="-1">Tes affaires arrivent…</h2><p role="status">Ne ferme pas cette page.</p>`);
+const t=setInterval(()=>{if(ok||++n>60){clearInterval(t);if(!ok)dmRate();return}op.postMessage({dm:'pret'},DMV)},500);
+addEventListener('message',async e=>{if(e.origin!==DMV||e.source!==op||!e.data||e.data.dm!=='tout'||ok)return;ok=1;const o=e.data.o,neuf=!LOG.length&&!PERSO.length&&!MY.trips.length&&!Object.keys(MY.done).length&&!Object.keys(MY.todo).length&&!jeTot()&&!pfPlein(PF);let r=false;
+try{r=await bakFait(o,true)&&await dmVerif(o)}catch(x){}
+if(!r){op.postMessage({dm:'rate'},DMV);dmRate();return}
+dmH=typeof e.data.h==='string'&&/^#[\w=.~-]{1,8000}$/.test(e.data.h)?e.data.h:'';ss('bienvenue','1');
+// Adresse encore vide : copie à l'identique (dates, bulles, réglages), puis plus rien n'est écrit avant le rechargement
+if(neuf&&e.data.br&&typeof e.data.br==='object')try{for(const k in e.data.br)localStorage.setItem(k,String(e.data.br[k]));Storage.prototype.setItem=()=>{}}catch(x){}
+op.postMessage({dm:'fait'},DMV);
+dmEcran(`<h2 id="dmT" tabindex="-1">Tes affaires sont arrivées !</h2><p>${bakDesc(o)||'Tes réglages'}.</p>${dmB('fin','Ouvrir l\'app')}`)})};
+const dmRate=()=>dmEcran(`<h2 id="dmT" tabindex="-1">Le transfert n'est pas complet</h2><p>Rien n'est perdu : tes affaires sont toujours à l'ancienne adresse. Retourne sur l'ancienne page et recommence.</p>${dmB('non','Fermer','dml')}`);
+// Tout ce qui est parti doit être relu ici, photos et profils compris
+async function dmVerif(o){const L=new Map(readLog().map(x=>[x.id,x])),m=JSON.parse(ls(MYK,'{}')),lg=bakLog(o.carnet);
+if(!lg.every(x=>L.has(x.id))||!objs(o.plonges).every(([n])=>m.done&&m.done[n])||!strs(o.afaire).every(n=>m.todo&&m.todo[n]||MY.done[n]||LGN.has(n))||!(o.voyages||[]).filter(t=>t&&t.name).every(t=>(m.trips||[]).some(x=>!t.id||x.id===t.id)))return false;
+for(const[id,x]of Object.entries(o.media||{})){const y=await mGet(id);if(x.pr&&!y.pr||x.sg&&!y.sg||(x.ph||[]).length>(y.ph||[]).length)return false}return true}
+if(location.hostname===DMV.slice(8)&&DMO){addEventListener('message',dmAnc);addEventListener('load',()=>{dmH=/^#(site|ami|imp|bin|equ|inv|controle)=/.test(DMI)?DMI:'';setTimeout(()=>{if(navigator.onLine)dmAcc()},dmH?1200:300)})}
+else if(DMI==='#demenage')addEventListener('load',()=>setTimeout(dmNouv,300));
 // ---------- Planificateur de voyage : formulaire guidé, plan par jour, export vers les GPS.
 // t.pl = {c:réglages, seq:[sites dans l'ordre], legs:[{m:minutes,k:km}] (retour compris), out:[sites laissés de côté], osm:1 si temps OSRM}
 const VD={sv:0,j:7,rep:3,fin:true,pj:2,rt:5,ray:100,ret:true,dep:null,et:[],ty:[],dm:'',nv:'',bord:false,gon:false,aut:false,neuf:true,tech:false,inc:false,date:'',v:0,np:false,npk:false,nh1:'',nh2:'',gr:[],adp:true,en:true,cp:0,ml:2,ch:0,pe:0};
@@ -12651,7 +12726,7 @@ if(a==='f'){closeMy();open(+b.dataset.i,false);if(!isDesk())setSheet('max')}
 else if(a==='n'){const x=DECN[+b.dataset.i];persoForm({n:x.n,l:x.l,ty:x.ty})}
 else{closeMy();resetF();flags.add('dec');$('#filters [data-f=dec]')?.setAttribute('aria-pressed','true');render();if(!isDesk())setSheet('min');setTimeout(()=>fit(vis()),400)}}}
 
-const VER='30/12/2026 (voix enregistrée)';
+const VER='30/12/2026 (sauvegardes réparées)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith('plongee-tuiles')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
@@ -12933,7 +13008,7 @@ function bvn(){if(ls('bienvenue','')||location.hash.length>1)return;ss('bienvenu
 let BV=null;
 function bvOuvre(){if($('#bvn'))return;BV={res:[],n:0};document.body.insertAdjacentHTML('beforeend','<dialog id="bvn" aria-labelledby="bvT"></dialog>');const d=$('#bvn');
 d.addEventListener('click',e=>{if(e.target===d&&d.dataset.e!=='ou'){d.close();return}const b=e.target.closest('[data-bv]');if(!b)return;const a=b.dataset.bv,k=+b.dataset.k;
-if(a==='ou')bvOu();else if(a==='jeu'){d.close();if(JE.off)jeVoir(1);ongJeu()}else if(a==='dis')jeDis([$('#bvT'),...d.querySelectorAll('.bvdx button,.bvli,.bvs,.bvw')]);else if(a==='passe')bvFin();else if(a==='fin')d.close();else if(a==='visite'){d.close();viDebut()}else if(a==='go')bvCherche();
+if(a==='ou')bvOu();else if(a==='jeu'){d.close();if(JE.off)jeVoir(1);ongJeu()}else if(a==='dis')jeDis([$('#bvT'),...d.querySelectorAll('.bvdx button,.bvli,.bvs,.bvw')]);else if(a==='passe')bvFin();else if(a==='rec'){d.close();bakPick()}else if(a==='fin')d.close();else if(a==='visite'){d.close();viDebut()}else if(a==='go')bvCherche();
 else if(a==='v'){const c=CITIES[k];bvPose({n:c[0],f:'',la:c[1],lo:c[2]})}else if(a==='r')bvPose(BV.res[k]);
 else if(a==='me'){bvMot('Recherche de ta position…');locate(ok=>{if(!BV||d.dataset.e!=='ou')return;if(ok){setOri('me');bvIdees({n:'ta position',me:1,la:ME[0],lo:ME[1]})}else bvMot('Position indisponible : écris plutôt ta ville.')},true)}
 else if(a==='site'){d.close();open(k,false)}});
@@ -12942,7 +13017,7 @@ d.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='bvQ'&&!e.isC
 d.addEventListener('close',()=>{vxTaire();BV=null;d.remove()});
 bvEcran('un',`<img src="icons/da-192.png" alt=""><h2 id="bvT" tabindex="-1">L'aventure commence près de chez toi</h2>
 <div class="bvdx"><button type="button" class="bvs1" data-bv="ou">${ONS(ONP1)}<b>Plonger</b><span>Trouve un site, prépare ta sortie ou ton voyage</span></button><button type="button" class="bvj" data-bv="jeu">${jeAn('pla',72)}<b>Jouer</b><span>Résous des quêtes, découvre la vie sous l'eau</span></button><i aria-hidden="true">${ONS('<path d="M4 9h15l-4-4M20 15H5l4 4"/>')}</i></div>
-<p class="bvli">Plonger fait avancer ton jeu. Jouer prépare ta prochaine plongée.</p><p class="bvs">Avec ou sans club, quelle que soit ta fédération, et même si tu ne plonges pas encore.</p><p class="bvw">Les fiches peuvent être incomplètes ou dépassées. Vérifie sur place et plonge dans les limites de ta formation.</p><div class="bvb"><button type="button" class="bvec" data-bv="dis">${ONS(JEVI)}Écouter</button><button type="button" class="bva" data-apv="1">À propos et vie privée</button></div>`);d.showModal()}
+<p class="bvli">Plonger fait avancer ton jeu. Jouer prépare ta prochaine plongée.</p><p class="bvs">Avec ou sans club, quelle que soit ta fédération, et même si tu ne plonges pas encore.</p><p class="bvw">Les fiches peuvent être incomplètes ou dépassées. Vérifie sur place et plonge dans les limites de ta formation.</p><div class="bvb"><button type="button" class="bvec" data-bv="dis">${ONS(JEVI)}Écouter</button><button type="button" class="bva" data-bv="rec">Récupérer mes affaires</button><button type="button" class="bva" data-apv="1">À propos et vie privée</button></div>`);d.showModal()}
 function bvEcran(e,h){const d=$('#bvn');d.dataset.e=e;d.innerHTML=h;d.scrollTop=0;if(d.open)$('#bvT').focus({preventScroll:true})}
 const bvMot=t=>{const e=$('#bvM');if(e)e.textContent=t};
 const bvLi=(a,k,n,f)=>`<li><button type="button" data-bv="${a}" data-k="${k}"><span><b>${esc(n)}</b>${f?`<small>${esc(f)}</small>`:''}</span><em aria-hidden="true">›</em></button></li>`;
@@ -13485,7 +13560,7 @@ $('#myv').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.je
 // Badge ou étape gagnés pendant le quiz : annoncés à la fin de la série
 function jeQFin(gb=jeQ&&jeQ.gb){if(gb){const l=JEN.findIndex(x=>x[0]===JE.n);jeSync(0);const n=jeNi();jeAtt.p=0;if(n>l)jeAtt.n=n}}
 // Restauration d'une sauvegarde : on additionne, on n'efface rien
-function jeRest(o){if(!o||typeof o!=='object')return;const x=jeClean(o);for(const k in x.g){const y=JE.g[k];if(!y)JE.g[k]=x.g[k];else if(x.g[k][2]===1)y[2]=1;else if(y[2]===2&&!x.g[k][2])JE.g[k]=x.g[k]}for(const k in x.b){const y=JE.b[k];if(!y)JE.b[k]=x.b[k];else if(x.b[k][0]&&x.b[k][0]<y[0])y[0]=x.b[k][0]}if(JEN.findIndex(z=>z[0]===x.n)>JEN.findIndex(z=>z[0]===JE.n))JE.n=x.n;x.eq.forEach(q=>{const y=JE.eq.find(z=>z.id===q.id);if(y)jeFus(y,q);else JE.eq.push(q)});JE.gr={...x.gr,...JE.gr};for(const k in x.rv)if(!JE.rv[k]||JE.rv[k][0]<x.rv[k][0])JE.rv[k]=x.rv[k];if(x.vj[0]===today())x.vj[1].forEach(jeVuJ);JE.sl=JE.sl||x.sl;['np','tb','qe'].forEach(c=>{for(const k in x[c])JE[c][k]=Math.max(JE[c][k]||0,x[c][k])});JE.nv={...x.nv,...JE.nv};for(const k in x.ti)if((JE.ti[k]||'').length<x.ti[k].length)JE.ti[k]=x.ti[k];if(!JE.tc)JE.tc=x.tc;JE.vo=JE.vo||x.vo;JE.cx=JE.cx===2||x.cx===2?2:0;JE.es=Math.max(JE.es||0,x.es);JE.iv={...x.iv,...JE.iv};JE.ivr=JE.ivr||x.ivr;jeSave()}
+function jeRest(o){if(!o||typeof o!=='object')return;const x=jeClean(o);for(const k in x.g){const y=JE.g[k];if(y&&x.g[k][2]!==2&&y[2]!==2&&x.g[k][0]>y[0]){y[0]=x.g[k][0];y[1]=x.g[k][1]}if(!y)JE.g[k]=x.g[k];else if(x.g[k][2]===1)y[2]=1;else if(y[2]===2&&!x.g[k][2])JE.g[k]=x.g[k]}for(const k in x.b){const y=JE.b[k];if(!y)JE.b[k]=x.b[k];else if(x.b[k][0]&&x.b[k][0]<y[0])y[0]=x.b[k][0]}if(JEN.findIndex(z=>z[0]===x.n)>JEN.findIndex(z=>z[0]===JE.n))JE.n=x.n;x.eq.forEach(q=>{const y=JE.eq.find(z=>z.id===q.id);if(y)jeFus(y,q);else JE.eq.push(q)});JE.gr={...x.gr,...JE.gr};for(const k in x.rv)if(!JE.rv[k]||JE.rv[k][0]<x.rv[k][0])JE.rv[k]=x.rv[k];if(x.vj[0]===today())x.vj[1].forEach(jeVuJ);JE.sl=JE.sl||x.sl;['np','tb','qe'].forEach(c=>{for(const k in x[c])JE[c][k]=Math.max(JE[c][k]||0,x[c][k])});JE.nv={...x.nv,...JE.nv};for(const k in x.ti)if((JE.ti[k]||'').length<x.ti[k].length)JE.ti[k]=x.ti[k];if(!JE.tc)JE.tc=x.tc;JE.vo=JE.vo||x.vo;JE.cx=JE.cx===2||x.cx===2?2:0;JE.es=Math.max(JE.es||0,x.es);JE.iv={...x.iv,...JE.iv};JE.ivr=JE.ivr||x.ivr;jeSave()}
 // ---------- À l'écrit ou à la voix
 function jeIdAct(q){const t=norm(q).replace(/[’`]/g,"'").trim();
 if(/\b(?:masque|cache|desactive|enleve|retire)\w* (?:tout )?(?:le |ce )?jeu\b/.test(t))return{t:'Le jeu est masqué',f:()=>{jeVoir(0);closeMy();toast('Jeu masqué. Pour le retrouver : Mon profil')}};
@@ -14540,8 +14615,8 @@ ongMaj();
 <script>/* Compteur de visites (Cloudflare Web Analytics, sans cookie). Seulement à l'adresse publique, une fois par ouverture : ni essais, ni rechargements, ni appareils de Vincent (ceux qui ont ouvert le lien de contrôle des photos).
 Son second envoi (mesures de vitesse, par sendBeacon) est bloqué : il peut contenir l'adresse d'un morceau de carte, donc la zone regardée. */
 {let cle=()=>{try{return localStorage.getItem('photos-controle')}catch(e){}};
-const jeton='652067e6421146b6a04ebc2ebb4effc7',hotes=['vincemarco.github.io'];
-if(jeton&&hotes.includes(location.hostname)&&!cle()&&performance.getEntriesByType('navigation')[0]?.type!=='reload'){
+const jeton={'vincemarco.github.io':'652067e6421146b6a04ebc2ebb4effc7','scubatrotter.com':''}[location.hostname];
+if(jeton&&!cle()&&performance.getEntriesByType('navigation')[0]?.type!=='reload'){
 const envoi=navigator.sendBeacon?.bind(navigator);if(envoi)navigator.sendBeacon=(u,d)=>/^https:\/\/cloudflareinsights\.com\//.test(u)||envoi(u,d);
 const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon=JSON.stringify({token:jeton,spa:false});document.head.append(s)}}</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let d=0;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d&&had&&!/imp=|bin=|ami=|equ=|inv=|site=|controle=/.test(location.hash)&&!siVu&&!phoF&&!(EX.am&&EX.am.v==='recu')){d=1;const r=()=>location.reload();if(!glA)r();else document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&$("#myv").hidden)r()})}})})</script>
