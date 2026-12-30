@@ -1,9 +1,9 @@
-const V='plongee-v257';
+const V='plongee-v258';
 // Tuiles de carte déjà affichées : cache séparé, gardé d'une version à l'autre.
 const TUILES='plongee-tuiles-1',TMAX=1200,TAGE=7*864e5;
 // Voix enregistrée : seulement les phrases déjà écoutées
 const SONS='plongee-sons-1';
-const FILES=['./','index.html','eu.json','pays.json','manifest.webmanifest','vendor/leaflet.js','vendor/leaflet.css','vendor/leaflet.markercluster.js','vendor/MarkerCluster.css','icons/da-192.png','icons/da-512.png','icons/da-32.png','icons/da-16.png','icons/apple-touch-icon.png','fonts/overpass-latin-400-normal.woff2','fonts/overpass-latin-600-normal.woff2','fonts/overpass-latin-800-normal.woff2','fonts/overpass-latin-ext-400-normal.woff2','fonts/overpass-latin-ext-600-normal.woff2','fonts/overpass-latin-ext-800-normal.woff2'];
+const FILES=['./','index.html','eu.json','pays.json','manifest.webmanifest','vendor/leaflet.js','vendor/leaflet.css','vendor/leaflet.markercluster.js','vendor/MarkerCluster.css','icons/da-192.png','icons/logo-rond.png','icons/da-512.png','icons/da-32.png','icons/da-16.png','icons/apple-touch-icon.png','fonts/overpass-latin-400-normal.woff2','fonts/overpass-latin-600-normal.woff2','fonts/overpass-latin-800-normal.woff2','fonts/overpass-latin-ext-400-normal.woff2','fonts/overpass-latin-ext-600-normal.woff2','fonts/overpass-latin-ext-800-normal.woff2'];
 const FRESH=/(\/|index\.html|eu\.json|langues\/[\w-]+\.js)$/;
 // Seulement OpenStreetMap, et seulement les tuiles affichées (pas de téléchargement en masse). Les conditions d'Esri excluent l'usage hors ligne.
 // Fond vectoriel OpenFreeMap : cache à part, limité aux 400 derniers éléments affichés

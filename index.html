@@ -224,8 +224,8 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 #views button:hover{border-color:var(--acc)}
 #vMe{width:40px;padding:0!important;display:grid;place-items:center}
 #brand{position:fixed;top:12px;left:12px;z-index:500;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 4px;border-radius:22px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.15);text-decoration:none;color:var(--ink);font-weight:800;font-size:15px}
-#brand img{width:32px;height:32px;border-radius:9px}
-@media(max-width:899px){#brand span{display:none}#brand{padding:0 4px}}
+#brand img{width:32px;height:32px;border-radius:50%}
+@media(max-width:899px){#brand span{display:none}#brand{padding:0;width:40px;justify-content:center;background:transparent;overflow:hidden}#brand img{width:40px;height:40px}}
 @media(min-width:900px){#brand{left:414px}}
 #offb{position:fixed;top:60px;left:12px;z-index:500;background:var(--ink);color:var(--card);border-radius:14px;padding:5px 12px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2);max-width:calc(100vw - 24px)}
 @media(min-width:900px){#offb{left:414px}}
@@ -237,7 +237,7 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 </style>
 <div id="map" role="application" aria-label="Carte des sites de plongée"></div>
 <a id="saut" href="#list">Aller à la liste des sites</a>
-<a id="brand" href="#" aria-label="ScubaTrotter"><img src="icons/da-192.png" alt=""><span>ScubaTrotter</span></a>
+<a id="brand" href="#" aria-label="ScubaTrotter"><img src="icons/logo-rond.png" alt=""><span>ScubaTrotter</span></a>
 <div id="views"><button id="vHome" type="button">Domicile</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vSat" type="button" aria-label="Réglages" aria-expanded="false" aria-controls="fondM" title="Réglages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg></button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
 <div id="offb" role="status" hidden></div>
 <div id="toast" role="status"></div>
