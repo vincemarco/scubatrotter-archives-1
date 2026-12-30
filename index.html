@@ -12700,7 +12700,7 @@ else if(a==='n'){const x=DECN[+b.dataset.i];persoForm({n:x.n,l:x.l,ty:x.ty})}
 else{closeMy();resetF();flags.add('dec');$('#filters [data-f=dec]')?.setAttribute('aria-pressed','true');render();if(!isDesk())setSheet('min');setTimeout(()=>fit(vis()),400)}}}
 
 {const f=(q,k)=>{const e=$(q);if(e)e.innerHTML=IL[k]};f('#alB svg','filtre');f('#prGo svg','carte');f('#cpGo svg','centre')}
-const VER='31/12/2026 (bisou du mérou : quinze secondes, et un mot sur la faune)';
+const VER='31/12/2026 (voix : verbes au pluriel)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!/^plongee-(?:tuiles|packs)/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}

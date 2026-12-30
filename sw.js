@@ -1,4 +1,4 @@
-const V='plongee-v299';
+const V='plongee-v300';
 // Tuiles de carte déjà affichées : cache séparé, gardé d'une version à l'autre.
 const TUILES='plongee-tuiles-1',TMAX=600,TAGE=7*864e5;
 // Voix enregistrée (dépôts voix-1 à voix-3) : d'abord les packs choisis par la personne (jamais raccourcis), sinon les 800 dernières phrases écoutées, environ 7 Mo
@@ -12,8 +12,13 @@ const isTile=u=>vect(u)||u.hostname==='tile.openstreetmap.org'||u.hostname.endsW
 const after=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
 
 const menage=()=>caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('plongee-v')&&x!==V||x==='plongee-sons-1').map(x=>caches.delete(x))));
+// Sons réenregistrés (liste voix-1, fr/refaits.json ; n augmente à chaque ajout) : les anciens sont oubliés, ceux des packs remplacés sur place
+const refaits=async()=>{const B='https://vincemarco.github.io/voix-1/fr/',R=await caches.open('plongee-refaits-1'),m=await R.match('/refaits'),n=m?+await m.text():0,j=await fetch(B+'refaits.json',{cache:'no-cache'}).then(r=>r.json());
+  if(!(j.n>n))return;const p=await caches.open(PACKS),c=await caches.open(SONS);let ko=0;
+  for(const k of j.k){const u=B+k;await c.delete(u);if(await p.match(u))await fetch(u,{cache:'reload'}).then(r=>r.ok?p.put(u,r):ko++).catch(()=>ko++)}
+  if(!ko)await R.put('/refaits',new Response(String(j.n)))};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(menage().then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(menage().then(()=>self.clients.claim()));e.waitUntil(refaits().catch(()=>{}))});
 
 // Réseau d'abord : la carte est toujours à jour en ligne. Le cache sert hors ligne, ou après 4 s si le réseau est trop faible.
 async function fresh(e,u){
