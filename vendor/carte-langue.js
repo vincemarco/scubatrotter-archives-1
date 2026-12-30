@@ -1,6 +1,6 @@
 /* Fond de carte dont les noms suivent la langue de l'app (OpenFreeMap, données OpenStreetMap, sans clé). Chargé seulement si la langue le demande.
    window.cvStyle(langue, daltonien) : prépare le style. window.cvFond(style, options) : couche Leaflet. */
-{const nom=l=>['coalesce',['get','name:'+l],['get','name:latin'],['get','name']];
+{const nom=l=>l==='sr'?['coalesce',['get','name:sr-Latn'],['get','name:hr'],['get','name:latin'],['get','name']]:['coalesce',['get','name:'+l],['get','name:latin'],['get','name']];
 // Même correction de couleurs que daltTile pour le mode daltonien
 const pin=document.createElement('canvas').getContext('2d');
 const cou=(s,f)=>{pin.fillStyle='#010203';pin.fillStyle=s;const c=pin.fillStyle;if(c==='#010203')return s;let r,v,b,a=1;if(c[0]==='#'){r=parseInt(c.slice(1,3),16);v=parseInt(c.slice(3,5),16);b=parseInt(c.slice(5,7),16)}else[r,v,b,a=1]=c.match(/[\d.]+/g).map(Number);return'rgba('+f(r,v,b).map(x=>Math.max(0,Math.min(255,Math.round(x)))).join()+','+a+')'};
