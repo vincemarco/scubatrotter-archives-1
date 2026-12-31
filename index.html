@@ -258,10 +258,10 @@ body.tiles .leaflet-marker-pane .city,body.tiles .leaflet-marker-pane .seal{disp
 #toast.on{opacity:1}
 .me span{display:block;width:16px;height:16px;margin:10px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
 </style>
-<div id="map" role="application" aria-label="Carte des sites de plongée"></div>
 <a id="saut" href="#list">Aller à la liste des sites</a>
 <a id="brand" href="#" aria-label="ScubaTrotter"><img src="icons/logo-rond.png" alt=""><span>ScubaTrotter</span></a>
 <div id="views"><button id="vSos" type="button" class="sosb" data-sos="" aria-label="SOS, urgence plongée"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20zM12 10v4M12 17v.01"/></svg>SOS</button><button id="vHome" type="button">Domicile</button><button id="vAll" type="button">Tout voir</button><button id="vLeg" type="button" aria-label="Légende" aria-expanded="false">?</button><button id="vSat" type="button" aria-label="Réglages" aria-expanded="false" aria-controls="fondM" title="Réglages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg></button><button id="vMe" type="button" aria-label="Ma position"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+<div id="map" role="application" aria-label="Carte des sites de plongée"></div>
 <div id="offb" role="status" hidden></div>
 <div id="toast" role="status"></div>
 <div id="impb" hidden></div>
@@ -503,7 +503,7 @@ h2{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 4px;letter-spacin
 .lvl b{display:block;font-size:15px;line-height:1.3}.lvl small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:2px}
 .lvl .min i{background:color-mix(in srgb,#1f9d6b 18%,var(--card));color:light-dark(#11663f,#8fe0b9)}
 .lvl .cave,.lvl .tech{background:color-mix(in srgb,#c2361f 8%,var(--card))}.lvl .cave i,.lvl .tech i{background:#c2361f;color:#fff}
-.lvl .part{background:color-mix(in srgb,#e0a100 10%,var(--card))}.lvl .part i{background:#e0a100;color:#fff}
+.lvl .part{background:color-mix(in srgb,#e0a100 10%,var(--card))}.lvl .part i{background:#e0a100;color:#13212e}[data-txt=max] #ori [role=group]{flex-wrap:wrap;height:auto}[data-txt=max] #ori button{flex:1 1 auto;min-height:44px}
 .lvl .unk i{background:color-mix(in srgb,#e0a100 20%,var(--card))}
 .card{border:2px solid var(--tr);border-radius:16px;padding:14px 16px;margin:0 0 12px}
 .card h3{margin:0 0 8px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
@@ -1549,7 +1549,7 @@ button.acn .tvo span{padding:3px 11px;border-radius:99px;background:#ffd76a;colo
 #fondM,#legend,#zoneM,#viC,#bvn,#dmg,#apv,#jeF>div,#jeZ>div,#toast{border:3px solid var(--tr)}#legend{border-radius:18px}
 #bvn .bvdx button{border:3px solid #13212e}#bvn .bvdx i{border:3px solid #13212e;box-shadow:none}
 #views button{border:2px solid var(--tr);box-shadow:0 2px 0 var(--tr)}
-#views #vSos{display:none;align-items:center;gap:6px;background:var(--sos);color:var(--sosf)}body:has(#panel.my) #views #vSos{display:flex}
+#views #vSos{display:none;align-items:center;gap:6px;background:var(--sos);color:var(--sosf)}body:has(#panel.my) #views #vSos{display:flex}@media(max-width:899px){body:has(#panel.my) #views #vAll{display:none}}
 #myv:has(.pkf,.fqa){padding-bottom:28px!important}
 @media(max-width:899px){body:has(#panel.my[data-s=max]) #views :is(#vHome,#vAll,#vMe){display:none}}
 [data-contr=fort]{--tr:var(--ink)}[data-contr=fort] .jem.on svg{fill:none}
@@ -12842,7 +12842,7 @@ function grIdAct(q){const t=norm(q).replace(/[’`]/g,"'").trim();
 if(/\bon a plonge\b|\bvoyages?\b|\bpartir\b/.test(t))return null;
 if(/\b(?:cree\w*|creer|nouve(?:l|au|lle)|lance\w*|forme\w*|monte\w*|fonde\w*) (?:moi )?(?:(?:un|une|mon|ma|notre) )?(?:nouve(?:l|au|lle) )?(?:equipage|groupe)\b/.test(t))return{t:'',f:()=>{grRet=null;jeEqForm()}};
 if(/\b(?:mes|mon|nos|notre) (?:groupes?|equipages?)\b|\b(?:ou sont|voir|montre|ouvre|rejoin\w*) (?:mes |les |un |le )?(?:groupes?|equipages?)\b|^groupes?$/.test(t))return{t:'Voici ta palanquée',f:()=>grOuvre(null)};return null}
-const VER='31/12/2026 (descente au premier lancement ; visite guidée réécrite)';
+const VER='31/12/2026 (contrôle de nuit : barre du haut, clavier, contrastes)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!/^plongee-(?:tuiles|packs)/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
