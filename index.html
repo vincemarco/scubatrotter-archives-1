@@ -378,6 +378,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 #dmg::backdrop{background:rgba(5,25,38,.55)}#dmg h2{font-size:24px;line-height:1.2;margin:10px 0}#dmg h2:focus{outline:0}#dmg>svg,#dmg>.pfav{display:block;margin:0 auto}
 #dmg p{margin:0 0 14px;font-size:17px;line-height:1.45}#dmg p.dmn{font-size:15px;color:var(--mute);margin:14px 0 6px}
 #dmg button{width:100%;min-height:52px;border:0;border-radius:14px;background:#0b5f86;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}#dmg button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#dmg button:not(.dml){border:3px solid var(--tr);box-shadow:0 3px 0 var(--tr)}
 #dmg button.dml{background:none;color:var(--ink);font-size:15px;font-weight:700;min-height:44px;text-decoration:underline}
 #dmg .dmo{list-style:none;counter-reset:e;margin:0;padding:0;text-align:left}#dmg .dmo li{counter-increment:e;position:relative;padding:0 0 16px 44px}#dmg .dmo li::before{content:counter(e);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:800;display:grid;place-items:center}#dmg .dmo li.ok::before{content:"✓";background:#1d7a46;color:#fff}
 #dmg .dmo b{display:block;font-size:17px;line-height:1.45}#dmg .dmo span{display:block;font-size:15.5px;line-height:1.4;color:var(--mute)}#dmg .dmo button{min-height:46px;font-size:16px;margin-top:8px}
@@ -8605,7 +8606,7 @@ S.forEach(refreshPin);render();bakRedraw();toast('Sauvegarde restaurée')}
 // - navigateur, Android, ordinateur : la nouvelle adresse est ouverte, les deux pages se parlent (postMessage, origines vérifiées des deux côtés) ;
 // - app installée sur iPhone : son stockage est à part de celui de Safari, donc par un fichier.
 // DMO (dans l'en-tête) = 1 seulement quand la nouvelle adresse répond. Rien n'est effacé à l'ancienne adresse.
-const DMK=['home','ori','oriAd','oriAdR','zone','unites','langue','lang','fond','centres','ask-voix','sons','sons-volume','ambiance','frequentation-ok','frequentation-moi-v1','binome-v1','sauv','explorateur-v1','rendezvous-v1','plongee-etat-moi-v1','plongee-etat-non','plongee-fiche-moi-v1','plongee-fiche-vu-v1','plongee-photos-utiles-v1','plongee-photos-pause-v1','photos-controle',...Object.keys(MODES).map(k=>'mode-'+k)];
+const DMK=['home','ori','oriAd','oriAdR','zone','unites','langue','lang','fond','centres','ask-voix','sons','sons-volume','ambiance','frequentation-ok','frequentation-moi-v1','binome-v1','sauv','explorateur-v1','rendezvous-v1','plongee-etat-moi-v1','plongee-etat-non','plongee-fiche-moi-v1','plongee-fiche-vu-v1','plongee-photos-utiles-v1','plongee-photos-pause-v1','photos-controle','agenda-v1',...Object.keys(MODES).map(k=>'mode-'+k)];
 const dmLit=()=>{const o={};DMK.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o[k]=v}catch(e){}});return o};
 // Un fichier peut venir de n'importe qui : seulement les clés connues, et aucun texte qui pourrait devenir du code dans la page
 const dmSain=v=>{if(/^[\w.-]{0,80}$/.test(v))return true;try{const f=x=>typeof x==='string'?!/[<>"]/.test(x):x&&typeof x==='object'?Object.entries(x).every(([k,y])=>f(k)&&f(y)):true;return f(JSON.parse(v))}catch(e){return false}};
@@ -12876,7 +12877,7 @@ function grIdAct(q){const t=norm(q).replace(/[’`]/g,"'").trim();
 if(/\bon a plonge\b|\bvoyages?\b|\bpartir\b/.test(t))return null;
 if(/\b(?:cree\w*|creer|nouve(?:l|au|lle)|lance\w*|forme\w*|monte\w*|fonde\w*) (?:moi )?(?:(?:un|une|mon|ma|notre) )?(?:nouve(?:l|au|lle) )?(?:equipage|groupe)\b/.test(t))return{t:'',f:()=>{grRet=null;jeEqForm()}};
 if(/\b(?:mes|mon|nos|notre) (?:groupes?|equipages?)\b|\b(?:ou sont|voir|montre|ouvre|rejoin\w*) (?:mes |les |un |le )?(?:groupes?|equipages?)\b|^groupes?$/.test(t))return{t:'Voici ta palanquée',f:()=>grOuvre(null)};return null}
-const VER='31/12/2026 (les animaux du récif n\'aiment pas qu\'on les touche)';
+const VER='31/12/2026 (nouvelle adresse)'aiment pas qu\'on les touche)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!/^plongee-(?:tuiles|packs)/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
