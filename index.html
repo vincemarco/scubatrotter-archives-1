@@ -1527,6 +1527,8 @@ button.acn .tvo span{padding:3px 11px;border-radius:99px;background:#ffd76a;colo
 .jeen,.jeqz2,#askB,.sosn a:not(.sec){border:2.5px solid var(--tr)}#askB{border-radius:16px;box-shadow:0 2px 0 var(--tr)}
 #detv .facts>*::before{border-color:transparent}.tyl{margin-bottom:6px}
 .dtop :is(.askT,.sosb,.back,.lireb,.jevl){padding-left:8px;padding-right:9px}
+/* boutons de la voix et « Demander » sur la même grille : jamais écrasés, jamais seuls sur une ligne */
+.dtop>.jevb{display:contents}.dtop:has(>.jevb)>:is(.back,.askT),.dtop>.jevb>button{flex:none;max-width:100%}.dtop .askT{flex-shrink:0}.dtop .askT span{white-space:nowrap}.dtop .askT svg{flex:none}
 :is(.vpf,.pf,.tpick,.idsu,.pfh) button[aria-pressed=true],.jenc button[aria-pressed=true]{border-color:var(--tr)!important}
 .ongl.reel{border-color:var(--tr)}
 .selw select{border:2px solid var(--tr)!important}.jepa{border-radius:20px}
@@ -12757,7 +12759,7 @@ else if(a==='n'){const x=DECN[+b.dataset.i];persoForm({n:x.n,l:x.l,ty:x.ty})}
 else{closeMy();resetF();flags.add('dec');$('#filters [data-f=dec]')?.setAttribute('aria-pressed','true');render();if(!isDesk())setSheet('min');setTimeout(()=>fit(vis()),400)}}}
 
 {const f=(q,k)=>{const e=$(q);if(e)e.innerHTML=IL[k]};f('#alB svg','filtre');f('#prGo svg','carte');f('#cpGo svg','centre')}
-const VER='31/12/2026 (sons sous-marins et ambiances, à régler ou couper dans les réglages)';
+const VER='31/12/2026 (bouton « Demander » à sa place quand la voix est allumée)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!/^plongee-(?:tuiles|packs)/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
