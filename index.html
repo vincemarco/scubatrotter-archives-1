@@ -12657,7 +12657,7 @@ let snCh='';const SNAV={mer:.8,carriere:.84,base:.78,jouer:.8,epave:.78,grotte:.
 // snCh='mer' : lieu imposé (visite guidée) ; '' : retour au lieu de l'onglet
 const snLieu=()=>{if(snCh)return snCh;const d=$('#detv');if(d&&!d.hidden&&cur!=null&&S[cur]){const t=S[cur].ty;if(t==='epave'||t==='grotte')return t}const o=$('#ong [aria-current]')?.dataset.ong;return o==='moi'?'base':o==='jeu'?'jouer':'carriere'};
 function snAmb(){if(snAm==='non'||!snX)return snAmbOff();if(!snI)snI=setInterval(snAmbT,300);snAmbT()}
-function snAmbT(){if(document.hidden||!snX)return;if(performance.now()-snVu>3e5)return snAmbOff();const m=snParle()||snSos();snM.gain.setTargetAtTime(m?0:1,snX.currentTime,snSos()?.05:m?.18:.8);const n=snLieu();if(!m&&(!snF||snF.n!==n))snAmbVa(n)}
+function snAmbT(){if(document.hidden||!snX)return;if(snX.state==='running'){snHn=snX.currentTime===snH?snHn+1:0;snH=snX.currentTime}if(performance.now()-snVu>3e5)return snAmbOff();const m=snParle()||snSos();snM.gain.setTargetAtTime(m?0:1,snX.currentTime,snSos()?.05:m?.18:.8);const n=snLieu();if(!m&&(!snF||snF.n!==n))snAmbVa(n)}
 async function snAmbVa(n){const me={n},b0=snF;snF=me;const b=await snBuf('amb-'+n);if(snF!==me)return;if(b0)snAmbFin(b0);if(!b){me.ko=1;return}
 const s=snX.createBufferSource(),g=snX.createGain(),d=b.getChannelData(0),t=snX.currentTime;let i=0,j=d.length-1;while(i<j&&Math.abs(d[i])<2e-4)i++;while(j>i&&Math.abs(d[j])<2e-4)j--;s.buffer=b;s.loop=true;s.loopStart=i/b.sampleRate;s.loopEnd=j/b.sampleRate;g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(SNAV[n],t,.7);s.connect(g);g.connect(snM);s.start(0,s.loopStart);me.s=s;me.g=g}
 function snAmbFin(f){if(!f.s)return;const t=snX.currentTime;f.g.gain.cancelScheduledValues(t);f.g.gain.setTargetAtTime(0,t,.6);try{f.s.stop(t+4)}catch(e){}setTimeout(()=>{if(!snF||snF.n!==f.n)delete snB['amb-'+f.n]},4500)}
@@ -12665,7 +12665,13 @@ function snAmbOff(){clearInterval(snI);snI=0;const f=snF;snF=null;if(f)snAmbFin(
 // Recherche effacée d'un coup (croix du champ) : purge
 addEventListener('input',e=>{const t=e.target;if(t.type!=='search')return;const n=t.value.length;if(!n&&t.snL>1&&e.isTrusted)snd('purge');t.snL=n},true);
 function snRegle(k,v){if(k==='sons')snMo=v;else if(k==='sons-volume')snVo=v;else snAm=v;ss(k,v);snVu=performance.now();snLit();if(snG)snG.gain.setTargetAtTime(SNV[snVo],snX.currentTime,.05);if(snMo==='non')snTais();else if(k!=='ambiance')snd('juste');snAmb();dispatchEvent(new Event('sons'))}
-document.addEventListener('visibilitychange',()=>{if(snX){if(document.hidden){snTais();snX.suspend().catch(()=>{})}else if(snI)snX.resume().catch(()=>{})}});
+document.addEventListener('visibilitychange',()=>{if(!snX)return;if(document.hidden){snTais();snX.suspend().catch(()=>{})}else if(snAm!=='non'){snVu=performance.now();snReveil();snAmb()}});
+// Retour dans l'app sur iPhone : le contexte peut se dire en marche alors que son temps n'avance plus (WebKit 263627) ; suspendre puis reprendre le réveille
+let snH=-1,snHn=0;function snReveil(){snH=-1;snHn=0;try{snX.suspend().catch(()=>{});snX.resume().catch(()=>{})}catch(e){}}
+// iPhone : un toucher à côté d'un bouton n'envoie pas de « click ». Tout toucher ou touche du clavier lance donc l'ambiance du lieu
+const snGeste=e=>{if(!e.isTrusted||snAm==='non'||document.hidden||snSos()||e.target.closest?.('.sosb,#sosV,.snIn'))return;if(!snLit())return;if(snHn>2)snReveil();snVu=performance.now();if(!snI)snAmb()};
+for(const n of['touchend','pointerup','keydown'])document.addEventListener(n,snGeste,{capture:true,passive:true});
+if(snAm!=='non')addEventListener('load',()=>setTimeout(()=>{if(!snI)snLoad('amb-'+snLieu())},1200));
 document.addEventListener('click',e=>{if(!e.isTrusted||snMo==='non'&&snAm==='non')return;const t=e.target.closest&&e.target.closest('button,summary,a,[role=button]');if(t&&t.closest('.sosb,#sosV')||snSos()){snTais();return}if(!snLit())return;snVu=performance.now();if(!snI)snAmb();
 if(t&&(t.disabled||t.closest('.lireb,.jevo,.jevb,[data-je=dis],#idM')))return;
 if(snMo!=='non'&&Date.now()-ls('sons-ouv',0)>18e5){ss('sons-ouv',Date.now());snd('ouverture')}
@@ -12870,7 +12876,7 @@ function grIdAct(q){const t=norm(q).replace(/[’`]/g,"'").trim();
 if(/\bon a plonge\b|\bvoyages?\b|\bpartir\b/.test(t))return null;
 if(/\b(?:cree\w*|creer|nouve(?:l|au|lle)|lance\w*|forme\w*|monte\w*|fonde\w*) (?:moi )?(?:(?:un|une|mon|ma|notre) )?(?:nouve(?:l|au|lle) )?(?:equipage|groupe)\b/.test(t))return{t:'',f:()=>{grRet=null;jeEqForm()}};
 if(/\b(?:mes|mon|nos|notre) (?:groupes?|equipages?)\b|\b(?:ou sont|voir|montre|ouvre|rejoin\w*) (?:mes |les |un |le )?(?:groupes?|equipages?)\b|^groupes?$/.test(t))return{t:'Voici ta palanquée',f:()=>grOuvre(null)};return null}
-const VER='31/12/2026 (jeu des paires lu dans la bonne langue)';
+const VER='31/12/2026 (l\'ambiance démarre au premier toucher, n\'importe où, et reprend au retour dans l\'app)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!/^plongee-(?:tuiles|packs)/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
