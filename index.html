@@ -7,6 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* Adresse : DMV = ancienne, DMN = nouvelle, DMO = 1 quand la nouvelle répond. Une personne sans rien à l'ancienne adresse passe directement à la nouvelle, avec son lien. */
 const DMV='https://vincemarco.github.io',DMN='https://scubatrotter.com',DMO=0,DMI=location.hash,DMW=window.open.bind(window);   // DMW : l'app remplace window.open par sa propre fonction open
+if(location.hash.length<2){document.documentElement.classList.add('ouv');setTimeout(()=>document.documentElement.classList.remove('ouv'),6000)}
 if(DMO&&location.hostname===DMV.slice(8)&&navigator.onLine&&navigator.standalone!==true&&!matchMedia('(display-mode: standalone)').matches){let n=0;try{n=localStorage.length}catch(e){}if(!n)location.replace(DMN+'/'+location.hash)}</script>
 <title>ScubaTrotter</title>
 <meta name="description" content="Trouve ta prochaine plongée : carrières, lacs, mers, épaves et grottes, avec accès, trajet et sécurité pour chaque site.">
@@ -450,6 +451,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 <style>
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .dtop{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.ouv #panel:not(.my),.ouv #views,.ouv #ong{visibility:hidden}.ouv #panel{transition:none!important}
 .back{border:0;background:var(--soft);border-radius:22px;height:44px;padding:0 16px 0 12px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .back svg{width:18px;height:18px}
 .grp{font-size:13px;font-weight:700;color:var(--mute);margin:0;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.04em}
@@ -12822,7 +12824,7 @@ function grIdAct(q){const t=norm(q).replace(/[’`]/g,"'").trim();
 if(/\bon a plonge\b|\bvoyages?\b|\bpartir\b/.test(t))return null;
 if(/\b(?:cree\w*|creer|nouve(?:l|au|lle)|lance\w*|forme\w*|monte\w*|fonde\w*) (?:moi )?(?:(?:un|une|mon|ma|notre) )?(?:nouve(?:l|au|lle) )?(?:equipage|groupe)\b/.test(t))return{t:'',f:()=>{grRet=null;jeEqForm()}};
 if(/\b(?:mes|mon|nos|notre) (?:groupes?|equipages?)\b|\b(?:ou sont|voir|montre|ouvre|rejoin\w*) (?:mes |les |un |le )?(?:groupes?|equipages?)\b|^groupes?$/.test(t))return{t:'Voici ta palanquée',f:()=>grOuvre(null)};return null}
-const VER='31/12/2026 (pas encore de brevet : des centres pour un baptême)';
+const VER='31/12/2026 (ouverture en une seule fois ; consignes SOS dans toutes les langues)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!/^plongee-(?:tuiles|packs)/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
@@ -12995,7 +12997,7 @@ $('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-e
 ${w?`${l.length>1?`<div class="spw" role="group" aria-label="Quelle eau ?">${l.map(k=>`<button type="button" data-ex="eau" data-w="${k}" aria-pressed="${k===w}">${esc(spNom(k))}</button>`).join('')}</div>`:`<p class="exg">${esc(spNom(w))}</p>`}
 <p class="exn"><b>${n}</b><span>${n>1?'espèces reconnues':'espèce reconnue'}<br>sur les ${b.length} plus observées ${esc(spOu(w))}</span></p>
 <p class="exg">Touche une espèce pour la découvrir ou dire que tu l'as vue. On regarde, on ne touche pas.</p>
-${SPG.map(([gn,gf])=>{const u=t.filter(gf);return u.length?`<h3 class="exh">${gn}</h3><ul class="spg">${u.map(e=>{const x=v.has(e.la),i=(SPI[e.la]||[])[0];return`<li><button type="button" data-ex="sp" data-la="${e.la}" class="${x?'on':''}">${spImg(e,1)}${i?`<i class="spk ${i[0]}" aria-hidden="true">${SPK[i[0]][1]}</i>`:''}<b>${x?'✓ ':''}${esc(e.c)}</b><span class="sr">${x?', déjà vue':', à découvrir'}${i?', '+SPK[i[0]][0].toLowerCase():''}</span></button></li>`}).join('')}</ul>`:''}).join('')}
+${SPG.map(([gn,gf])=>{const u=t.filter(gf);return u.length?`<h3 class="exh">${gn}</h3><ul class="spg">${u.map(e=>{const x=v.has(e.la),i=(SPI[e.la]||[])[0];return`<li><button type="button" data-ex="sp" data-la="${e.la}" class="${x?'on':''}">${spImg(e,1)}${i?`<i class="spk ${i[0]}" aria-hidden="true">${SPK[i[0]][1]}</i>`:''}<b>${x?'✓ ':''}${esc(e.c)}</b><span class="sr">${x?', déjà vue':', à découvrir'}</span>${i?`<span class="sr">, </span><span class="sr">${SPK[i[0]][0]}</span>`:''}</button></li>`}).join('')}</ul>`:''}).join('')}
 ${all.length>SPX?`<div class="act"><button type="button" data-ex="esp+">${EX.es.tout?'Voir moins':`Voir ${pl(all.length-SPX,'autre espèce','autres espèces')}`}</button></div>`:''}
 <p class="spl">${Object.values(SPK).map(([t,s],i)=>`<span><i class="spk ${['pr','at','ex'][i]}" aria-hidden="true">${s}</i>${t}</span>`).join('')}</p>`:`<p class="exg">${d.c?'Pas encore de liste fiable pour les eaux autour de toi. Tu peux noter tes espèces dans ton carnet.':'Choisis ta ville dans « Ma carte » : tu verras les espèces observées dans les eaux les plus proches.'}</p>`}
 ${au.length?`<h3 class="exh">Aussi dans ton carnet</h3><p>${au.slice(0,30).map(esc).join(', ')}.</p>`:''}
@@ -13142,7 +13144,7 @@ bvEcran('id',l.length?`<h2 id="bvT" tabindex="-1">${l.length===3?'Trois plongée
 <p class="bvf">${l.some(({s})=>s.ac==='o')?'Accessibles dès le premier niveau. En bateau, réserve ta place dans un centre de plongée.':'Accessibles dès le premier niveau, depuis le bord. Lis la fiche et vérifie l\'ouverture avant de partir.'}</p>${BVB}`
 :`<h2 id="bvT" tabindex="-1">La carte est à toi</h2><p>Je n'ai pas encore de plongée adaptée à te proposer tout près. La carte montre tous les sites, et tu peux en ajouter.</p>${BVB}`)}
 const bvFin=()=>bvEcran('fin',`<h2 id="bvT" tabindex="-1">La carte est à toi</h2><p>Tu pourras indiquer ta ville plus tard, avec le bouton « Domicile ».</p>${BVB}`);
-setTimeout(()=>{bvn();acOuvre()},500);
+setTimeout(()=>{try{bvn();acOuvre()}finally{requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('ouv')));setTimeout(()=>document.documentElement.classList.remove('ouv'),300)}},0);
 // ---------- Visite guidée : montre les vrais boutons de l'app, un par un. Proposée à l'accueil (bvn), à revoir par « ? » ou en le demandant.
 // Une étape = {e:écran, c:repères à éclairer, t:titre, d:texte}. Écrans : 'carte', 'liste', 'site', 'mes'. Un repère absent est ignoré ; une étape sans aucun repère visible est sautée : un menu peut donc bouger sans casser la visite.
 const VIS=[
@@ -14745,7 +14747,7 @@ const PTR={f:s=>`<b>Garde tes distances</b><p>Un filet peut te piéger toi aussi
 d:s=>`<b>Ne remonte rien de lourd, de coupant ou d'inconnu</b><p>Un objet qui ressemble à une munition ? Ne le touche pas, éloigne-toi et préviens les autorités.</p><button type="button" data-sos="${s.i}">Voir les numéros</button><p>Source : <a href="${PTS.ma[1]}" target="_blank" rel="noopener">${esc(PTS.ma[0])}</a></p>`,
 e:()=>`<b>Prends une photo, laisse l'animal ou la plante sur place</b><p>Ne déplace jamais une espèce envahissante vers une autre eau. Un doute sur l'espèce ? Dis-le simplement.</p><p>Source : <a href="${PTS.eu[1]}" target="_blank" rel="noopener">${esc(PTS.eu[0])}</a></p>`};
 function ptPose(){const f=ptF,s=f.s,o=f.t?ptOrg(s,f.t):[],x=f.t==='e'?ptEx(s):[];
-$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pt="${f.t?'choix':'fiche'}">${IC.back}${f.t?'Retour':'La fiche'}</button></div><div class="pto ecf"><h2 tabindex="-1">${f.t?PTQ[f.t][3]:'Qu\'as-tu vu ?'}</h2><p class="lieu">${esc(s.n)} · ${esc(s.l)}</p>${!f.t?`<div class="ptq">${Object.entries(PTQ).map(([k,q])=>`<button type="button" data-pt="quoi" data-k="${k}">${ptSv(q[2])}<span><b>${q[0]}</b><small>${q[1]}</small></span></button>`).join('')}</div>`:`
+$('#myv').innerHTML=`<div class="dtop"><button class="back" type="button" data-pt="${f.t?'choix':'fiche'}">${IC.back}${f.t?'Retour':'Retour à la fiche'}</button></div><div class="pto ecf"><h2 tabindex="-1">${f.t?PTQ[f.t][3]:'Qu\'as-tu vu ?'}</h2><p class="lieu">${esc(s.n)} · ${esc(s.l)}</p>${!f.t?`<div class="ptq">${Object.entries(PTQ).map(([k,q])=>`<button type="button" data-pt="quoi" data-k="${k}">${ptSv(q[2])}<span><b>${q[0]}</b><small>${q[1]}</small></span></button>`).join('')}</div>`:`
 <div class="ptr">${PTR[f.t](s)}</div>
 ${x.length?`<h3>Tu la reconnais ?</h3><div class="pte"><ul class="spg">${x.map(e=>`<li><button type="button" data-pt="esp" data-k="${e.la}" aria-pressed="${f.sp===e.la}">${spImg(e)}<b>${esc(e.c)}</b></button></li>`).join('')}</ul></div>`:''}
 <h3 id="ptdT">C'était quand ?</h3><div class="ecc" role="group" aria-labelledby="ptdT">${[[ecJ(0),'Aujourd\'hui'],[ecJ(1),'Hier'],[ecJ(2),'Avant-hier']].map(([d,t])=>`<button type="button" data-pt="jour" data-k="${d}" aria-pressed="${d===f.d}">${t}</button>`).join('')}</div>
@@ -14999,7 +15001,7 @@ function ongReel(){const d=exDon(),s=HM&&bvTrois(HM).map(o=>o.s).find(x=>!isDone
 return`<button type="button" class="ongl reel" data-ongl="${s?'site':'sites'}"${s?` data-i="${s.i}"`:''}><span class="ongc">${ONS(ONP1)}</span><span><b>${s?'Et en vrai ? '+esc(s.n):'Et en vrai ?'}</b><small>${s?`${t?esc(t.tl)+' de route · ':''}+${JEP.s[0]} bulles quand tu l'auras plongé et noté`:'Trouve un site de plongée près de chez toi'}</small></span><em aria-hidden="true">›</em></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ongl]');if(!b)return;const a=b.dataset.ongl;if(a==='carte')exOpen();else if(a==='sites')ongSites();else{closeMy();open(+b.dataset.i,false)}});
 ongMaj();
-window.majPret=()=>!siVu&&!phoF&&!PVXR&&!(EX.am&&EX.am.v==='recu');window.majTouche=()=>glA;
+window.majPret=()=>!siVu&&!phoF&&!PVXR&&!(EX.am&&EX.am.v==='recu');window.majTouche=()=>glA;window.majVer=VER;
 }
 </script>
 <script>/* Compteur de visites (Cloudflare Web Analytics, sans cookie). Seulement à l'adresse publique, une fois par ouverture : ni essais, ni rechargements, ni appareils de Vincent (ceux qui ont ouvert le lien de contrôle des photos).
@@ -15009,6 +15011,9 @@ const jeton={'vincemarco.github.io':'652067e6421146b6a04ebc2ebb4effc7','scubatro
 if(jeton&&!cle()&&performance.getEntriesByType('navigation')[0]?.type!=='reload'){
 const envoi=navigator.sendBeacon?.bind(navigator);if(envoi)navigator.sendBeacon=(u,d)=>/^https:\/\/cloudflareinsights\.com\//.test(u)||envoi(u,d);
 const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon=JSON.stringify({token:jeton,spa:false});document.head.append(s)}}</script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let d=0;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!d&&had&&!/imp=|bin=|ami=|equ=|inv=|site=|controle=/.test(location.hash)&&window.majPret&&majPret()){d=1;const r=()=>{if(majPret())location.reload()};if(!majTouche())r();else document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&document.querySelector("#myv").hidden)r()})}})})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let d=0;const had=!!navigator.serviceWorker.controller;
+// La page vient presque toujours du réseau : elle est déjà à jour quand la mise à jour finit de s'installer. On compare, et on ne recharge que si elle est vraiment ancienne, jamais sous les yeux : au moment où l'app passe à l'arrière-plan.
+const jour=async()=>{try{const k=(await caches.keys()).filter(x=>/^plongee-v\d/.test(x)).sort((a,b)=>a.slice(9)-b.slice(9)),p=k.length&&await(await caches.open(k[k.length-1])).match("index.html"),t=p?await p.text():"",i=t.indexOf("const VER='");return i>=0&&t.slice(i+11,i+600).replace(/\\/g,"").startsWith(majVer+"'")}catch(e){return false}};
+navigator.serviceWorker.addEventListener("controllerchange",async()=>{if(d||!had)return;d=1;if(await jour()){d=0;return}const r=()=>{if(document.visibilityState==="hidden"&&!location.hash&&window.majPret&&majPret()&&(!majTouche()||document.querySelector("#myv").hidden))location.reload()};r();document.addEventListener("visibilitychange",r)})})</script>
 </body>
 </html>
