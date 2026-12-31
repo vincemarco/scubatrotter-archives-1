@@ -1,4 +1,4 @@
-const V='plongee-v322';
+const V='plongee-v323';
 // Tuiles de carte déjà affichées : cache séparé, gardé d'une version à l'autre.
 const TUILES='plongee-tuiles-1',TMAX=600,TAGE=7*864e5;
 // Voix enregistrée (dépôts voix-1 à voix-3) : d'abord les packs choisis par la personne (jamais raccourcis), sinon les 800 dernières phrases écoutées, environ 7 Mo
