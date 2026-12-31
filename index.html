@@ -9432,7 +9432,7 @@ const vxPack=()=>vxP?Promise.resolve(vxP):fetch(vxUrl('fr','demander/index.json'
 const vxCl=k=>{if(vxB.has(k))return vxB.get(k);const p=fetch(vxUrl('fr','demander/'+vxP[k])).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b));vxB.set(k,p);p.catch(()=>vxB.delete(k));return p};
 
 // Voix enregistrée des boutons « Écouter » : une phrase, un son, dont le nom est calculé à partir du texte (dépôts voix-1 à voix-3). VXE = langues enregistrées
-let vxSo=0;const VXE=['fr','en','de','nl','da','es','pt','pl','no','sv'],VXV='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==',vxE=new Map();
+let vxSo=0;const VXE=['fr','en','de','nl','da','es','pt','pl','no','sv','it','fi','el','sk','cs'],VXV='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==',vxE=new Map();
 const vxCle=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36).padStart(11,'0')};
 const vxSon=t=>{const k=vxCle(t);if(vxE.has(k)){const p=vxE.get(k);vxE.delete(k);vxE.set(k,p);return p}const p=fetch(vxUrl(vxNom(t)?'fr':LGI,`${k.slice(0,2)}/${k}.mp3`)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b));vxE.set(k,p);p.catch(()=>vxE.delete(k));if(vxE.size>800){const [o,q]=vxE.entries().next().value;vxE.delete(o);q.then(u=>URL.revokeObjectURL(u),()=>{})}return p};
 // Autres langues : « 4. Juni », « 1942 r. », « St. Georg » ne finissent pas une phrase
@@ -12842,7 +12842,7 @@ function grIdAct(q){const t=norm(q).replace(/[’`]/g,"'").trim();
 if(/\bon a plonge\b|\bvoyages?\b|\bpartir\b/.test(t))return null;
 if(/\b(?:cree\w*|creer|nouve(?:l|au|lle)|lance\w*|forme\w*|monte\w*|fonde\w*) (?:moi )?(?:(?:un|une|mon|ma|notre) )?(?:nouve(?:l|au|lle) )?(?:equipage|groupe)\b/.test(t))return{t:'',f:()=>{grRet=null;jeEqForm()}};
 if(/\b(?:mes|mon|nos|notre) (?:groupes?|equipages?)\b|\b(?:ou sont|voir|montre|ouvre|rejoin\w*) (?:mes |les |un |le )?(?:groupes?|equipages?)\b|^groupes?$/.test(t))return{t:'Voici ta palanquée',f:()=>grOuvre(null)};return null}
-const VER='31/12/2026 (contrôle de nuit : barre du haut, clavier, contrastes)';
+const VER='31/12/2026 (voix enregistrée en italien, finnois, grec, slovaque et tchèque)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!/^plongee-(?:tuiles|packs)/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
