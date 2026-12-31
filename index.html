@@ -391,6 +391,24 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 #bvn p.bvw{font-size:15px;line-height:1.4;text-align:left;background:var(--soft);border-radius:12px;padding:10px 12px;margin:4px 0 14px}
 #bvn button.bva{background:none;color:var(--ink);font-weight:700;font-size:15px;min-height:44px;text-decoration:underline;margin-top:6px}
 [data-txt=grand] #bvn{zoom:1.12}[data-txt=max] #bvn{zoom:1.25;max-width:calc((100vw - 32px)/1.25)}
+/* La descente : première ouverture */
+#plS{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#0a2c48;color:#fff;transition:opacity .5s}#plS::backdrop{background:#0a2c48}#plS.part{opacity:0}
+#plS canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .6s}
+#plS .plt{position:absolute;left:0;right:0;top:max(9vh,64px);padding:0 24px;text-align:center;pointer-events:none}
+#plS .plt h2,#plS .plt p{margin:0 auto;max-width:560px;font-weight:800;font-size:clamp(25px,7.2vw,40px);line-height:1.2;text-wrap:balance;text-shadow:0 2px 0 #0a2233,0 0 18px rgba(4,20,34,.75)}
+#plS .plt h2:focus{outline:0}#plS .plt small{display:block;font-size:18px;font-weight:700;line-height:1.35;margin-top:8px}
+#plS[data-p=surf] .plt h2,#plS[data-p=surf] .plt small{color:#0a2233;text-shadow:0 0 12px rgba(255,255,255,.85)}
+#plS .plt.va{animation:plv .8s both}@keyframes plv{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#plS .plb{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px;pointer-events:none}
+#plS button{pointer-events:auto;font:inherit;font-weight:800;cursor:pointer;color:#fff;min-height:48px;border-radius:26px;border:3px solid #13212e}
+#plS .plg{min-width:min(300px,100%);min-height:60px;font-size:21px;background:#ffd56b;color:#13212e;padding:0 28px;box-shadow:0 5px 0 #13212e}
+#plS .plr{background:#0b3c57;font-size:16px;padding:0 20px;display:inline-flex;align-items:center;gap:8px}#plS .plr svg{width:22px;height:22px}
+#plS .plx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;background:#0b3c57;font-size:15.5px;padding:0 16px}
+#plS button:focus-visible{outline:4px solid #fff;outline-offset:3px}#plS .jevl{outline:0}
+[data-contr=fort] #plS .plt :is(h2,p){background:#000;color:#fff;border-radius:14px;padding:10px 14px;text-shadow:none}[data-contr=fort] #plS[data-p=surf] .plt small{color:#fff;text-shadow:none}[data-contr=fort] #plS .plr,[data-contr=fort] #plS .plx{background:#000;border-color:#fff}
+[data-txt=grand] #plS :is(.plt,.plb){zoom:1.12}[data-txt=max] #plS :is(.plt,.plb){zoom:1.25}
+#legend .viL+.viL{margin-top:-4px}
+@media(prefers-reduced-motion:reduce){#plS .plt.va{animation:none}}
 /* Visite guidée */
 /* Premiers pas */
 #bvn{box-sizing:border-box;width:min(400px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto}[data-txt=grand] #bvn{width:min(400px,calc((100vw - 24px)/1.12));max-width:none;max-height:calc((100dvh - 24px)/1.12)}[data-txt=max] #bvn{width:min(400px,calc((100vw - 24px)/1.25));max-width:none;max-height:calc((100dvh - 24px)/1.25)}
@@ -415,7 +433,7 @@ h1{font-size:clamp(18px,5.2vw,22px);font-weight:800;line-height:1.1;margin:0;fle
 #viT.nu{outline-color:transparent}
 #viC{position:absolute;box-sizing:border-box;width:min(370px,calc(100vw - 24px));background:var(--card);border-radius:22px;padding:14px 18px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);max-height:calc(100dvh - 24px);overflow:auto;transition:top .32s ease,left .32s ease}
 #viC .vih{display:flex;align-items:center;gap:10px;min-height:44px}
-#viC .vib{display:flex;gap:6px;flex:1}#viC .vib i{width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid light-dark(#0b5f86,#7fd0ec);opacity:.45}#viC .vib i.on{background:light-dark(#0b5f86,#7fd0ec);opacity:1}
+#viC .vig{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--tr);box-sizing:border-box}#viC .vig svg{display:block;width:100%;height:100%}#viC .vib{display:flex;gap:5px;flex:1}#viC .vib i{width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid light-dark(#0b5f86,#7fd0ec);opacity:.45}#viC .vib i.on{background:light-dark(#0b5f86,#7fd0ec);opacity:1}
 #viC h2{font-size:21px;line-height:1.2;margin:2px 0 6px}#viC p{margin:0 0 14px;font-size:16.5px;line-height:1.45}
 #viC button{font:inherit;font-weight:700;cursor:pointer;min-height:48px;border-radius:14px;border:0;color:var(--ink)}
 #viC .vip{background:none;color:light-dark(#0b5f86,#7fd0ec);font-size:15px;padding:0 6px;min-height:44px;margin-right:-6px}
@@ -13104,7 +13122,7 @@ $('#vLeg').addEventListener('click',e=>{e.stopPropagation();const l=$('#legend')
 document.addEventListener('click',e=>{if(!$('#legend').hidden&&!e.target.closest('#legend,#vLeg')){$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false')}});
 // Première ouverture : une phrase d'accueil, une seule fois. Jamais par-dessus un lien reçu, ni chez une personne qui utilise déjà l'app
 // ---------- Accueil d'une nouvelle personne, un seul enchaînement : bienvenue, « Où habites-tu ? », trois plongées proches, puis la visite pour qui veut. Tout peut se passer.
-function bvn(){if(ls('bienvenue','')||location.hash.length>1)return;ss('bienvenue','1');if(HM||MY.trips.length||Object.keys(MY.done).length||Object.keys(MY.todo).length||LOG.length)return;bvOuvre()}
+function bvn(){if(ls('bienvenue','')||location.hash.length>1)return;ss('bienvenue','1');if(HM||MY.trips.length||Object.keys(MY.done).length||Object.keys(MY.todo).length||LOG.length)return;plOuvre(bvOuvre)}
 let BV=null;
 function bvOuvre(){if($('#bvn'))return;BV={res:[],n:0};document.body.insertAdjacentHTML('beforeend','<dialog id="bvn" aria-labelledby="bvT"></dialog>');const d=$('#bvn');
 d.addEventListener('click',e=>{if(e.target===d&&d.dataset.e!=='ou'){d.close();return}const b=e.target.closest('[data-bv]');if(!b)return;const a=b.dataset.bv,k=+b.dataset.k;
@@ -13148,15 +13166,15 @@ setTimeout(()=>{try{bvn();acOuvre()}finally{requestAnimationFrame(()=>requestAni
 // ---------- Visite guidée : montre les vrais boutons de l'app, un par un. Proposée à l'accueil (bvn), à revoir par « ? » ou en le demandant.
 // Une étape = {e:écran, c:repères à éclairer, t:titre, d:texte}. Écrans : 'carte', 'liste', 'site', 'mes'. Un repère absent est ignoré ; une étape sans aucun repère visible est sautée : un menu peut donc bouger sans casser la visite.
 const VIS=[
-{e:'carte',c:()=>[viRond()],t:'La carte',d:'Chaque rond est un site de plongée. Un nombre en regroupe plusieurs : touche-le pour zoomer.'},
-{e:'site',c:()=>[$('#detv .facts'),/max|grand/.test(MOD.txt)||innerHeight<900?null:$('#detv .lvl')],t:'L\'essentiel d\'un site',d:'Touche un site : tu vois d\'abord sa profondeur, son accès et son niveau. En dessous, touche un titre pour en savoir plus : plongée, accès, espèces, centres, photos, carnet. En bas : « Y aller », ou garde-le dans ta liste.'},
-{e:'liste',c:['#listv .srch','#alF'],t:'Trouve ton site',d:'Écris un nom ou une ville, ou touche « Demander » et dis une phrase, comme « un lac à moins de 2 h de chez moi ». Les filtres trient par profondeur, niveau ou type.'},
-{e:'carte',c:['#ong'],t:'Explorer et jouer',d:'« Explorer » : les sites près de chez toi. « Jouer » : des quêtes et des quiz pour gagner des bulles. Au milieu, « Ma base » : ton avatar, tes prochaines sorties et une découverte par jour. Derrière « Ma palanquée », tes groupes. Jamais pour la profondeur.'},
-{e:'mes',c:()=>{$('#myv').style.paddingBottom='90vh';const b=$('#myv [data-lg=csv]');return[/max|grand/.test(MOD.txt)&&b&&b.getClientRects().length?b:$('#myv [data-lg=book]')?.closest('section')]},t:'Ton carnet',d:'Déjà un carnet ailleurs ? Exporte-le en UDDF depuis ton logiciel ou l\'app de ton ordinateur de plongée. Ici, touche « Importer mon carnet » et choisis ce fichier : tes plongées arrivent d\'un coup, avec leurs courbes.'},
-{e:'liste',c:['#prGo'],t:'Prépare la suite',d:'Une sortie, un voyage, un binôme ou un rêve lointain : tout commence avec « Préparer une sortie ». Tu retrouves ce qui est prévu dans « Ma base », derrière « Voyages ».'},
-{e:'mes',c:()=>{const d=$('#myv .ald');if(d&&!d.open)d.open=true;$('#myv').style.paddingBottom='90vh';return[d&&d.querySelector('[data-lg=exp]')?.closest('.act')]},t:'Fais une sauvegarde',d:'Tout est gardé sur cet appareil seulement : sans copie, tu perds tout si tu effaces l\'app ou changes de téléphone. Dans « Ma base », touche « Mes listes, sauvegarde et partage », enregistre un fichier et garde-le ailleurs, par exemple dans ton cloud. Pour tout retrouver, restaure ce fichier.'},
+{e:'carte',c:()=>[viRond()],t:'Près de chez toi',d:'Chaque rond est un site de plongée. Un nombre en regroupe plusieurs : touche-le pour zoomer.'},
+{e:'site',c:()=>[$('#detv .facts'),/max|grand/.test(MOD.txt)||innerHeight<900?null:$('#detv .lvl')],t:'Choisis ta plongée',d:'D\'abord l\'essentiel : la profondeur, l\'accès et le niveau demandé. Plus bas, chaque titre s\'ouvre : plongée, espèces, centres, photos.'},
+{e:'liste',c:['#listv .srch','#alF'],t:'Dis ce qui te fait envie',d:'Touche « Demander » et dis-le avec tes mots, comme « un lac à moins de 2 h de chez moi ». Tu peux aussi écrire un nom ou filtrer.'},
+{e:'liste',c:['#prGo'],t:'Prépare ta sortie',d:'Choisis ton site et ta date, trouve un binôme, ajoute le tout à ton agenda. Même un grand voyage commence ici.'},
+{e:'base',c:()=>[$('#acH .acz')],t:'Rentre à ta base',d:'« Ma base » garde ton avatar, tes sorties et tes amis de palanquée, avec une découverte par jour. « Jouer » : des quêtes et des quiz pour gagner des bulles. Jamais pour la profondeur.'},
+{e:'mes',c:()=>{$('#myv').style.paddingBottom='90vh';const b=$('#myv [data-lg=csv]');return[/max|grand/.test(MOD.txt)&&b&&b.getClientRects().length?b:$('#myv [data-lg=book]')?.closest('section')]},t:'Apporte ton carnet',d:'Tu as déjà un carnet ailleurs ? Exporte-le en UDDF depuis ton logiciel de plongée, puis touche « Importer mon carnet ». Tes plongées arrivent d\'un coup, avec leurs courbes.'},
+{e:'mes',c:()=>{const d=$('#myv .ald');if(d&&!d.open)d.open=true;$('#myv').style.paddingBottom='90vh';return[d&&d.querySelector('[data-lg=exp]')?.closest('.act')]},t:'Garde une copie',d:'Tout reste sur cet appareil : si tu le perds ou effaces l\'app, tout disparaît. Dans « Ma base », ouvre « Mes listes, sauvegarde et partage », enregistre un fichier et garde-le ailleurs. Il suffira de le restaurer.'},
 {e:'carte',c:['#panel .hrow .sosb'],t:'En cas d\'urgence',d:'« SOS » affiche les numéros à appeler selon le pays, même sans Internet.'},
-{e:'carte',c:['#vHome','#vLeg','#vSat'],t:'À ta façon',d:'« Domicile » garde ta ville. Les réglages changent la langue, les couleurs, la taille du texte et le confort de lecture, aussi pour les dys. Et « ? » relance cette visite quand tu veux.'}];
+{e:'carte',c:['#vHome','#vLeg','#vSat'],t:'À toi de plonger',d:'« Domicile » garde ta ville. À côté, les réglages : langue, couleurs, taille du texte, confort de lecture. Et « ? » relance cette visite.'}];
 const VISITE='Zeelandbrug';   // fiche montrée en exemple ; absente, la première de la liste
 let VI=null;
 const viTy=x=>x.replace(/« | (?=[»:?!])/g,m=>m[0]==='«'?'«\u00a0':'\u00a0');   // jamais de guillemet seul en fin de ligne
@@ -13164,9 +13182,10 @@ const viTy=x=>x.replace(/« | (?=[»:?!])/g,m=>m[0]==='«'?'«\u00a0':'\u00a0');
 function viRond(){const h=isDesk()?innerHeight:$('#panel').getBoundingClientRect().top,x0=isDesk()?(innerWidth+412)/2:innerWidth/2,y0=(h+60)/2;let b=null,k=1e9;document.querySelectorAll('#map .clu,#map .pin').forEach(e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(!r.width||y<80||y>h-30||x<(isDesk()?440:24)||x>innerWidth-24)return;const d=Math.hypot(x-x0,y-y0)+(e.matches('.clu')?0:400);if(d<k){k=d;b=e}});return b}
 const viCibles=p=>(typeof p.c==='function'?p.c():p.c.map(q=>$(q))).filter(e=>e&&e.getClientRects().length);
 function viEcran(e){const tel=!isDesk();$('#myv').style.paddingBottom='';
+if(e==='base'){VI.mv=1;if($('#myv').hidden||!$('#acH')){if(!$('#myv').hidden)closeMy();openMy()}$('#myv').scrollTop=0;return}
 if(e==='mes'){VI.mv=1;if($('#myv').hidden||!$('#myv .ald')){openMy();MYR=true;drawMy()}else if(tel)setSheet('max');return}
 if(!$('#myv').hidden)closeMy();
-if(e==='site'){const p=HM&&bvTrois(HM)[0],n=p?p.s.i:S.findIndex(s=>s.n===VISITE);VI.mv=1;if(cur==null)open(n<0?0:n,false);$('#detv').scrollTop=0;if(tel)setSheet('max');return}
+if(e==='site'){const p=viPres(),n=p?p.i:S.findIndex(s=>s.n===VISITE);VI.mv=1;if(cur==null)open(n<0?0:n,false);$('#detv').scrollTop=0;if(tel)setSheet('max');return}
 if(cur!=null)close();if(VI.mv){VI.mv=0;map.stop();map.setView(VI.c,VI.z,{animate:false})}
 $('#listv').scrollTop=0;if(tel)setSheet(e==='liste'?'max':'min')}
 // Éclaire l'union des repères et pose la bulle là où il y a de la place : dessous, dessus, à côté, sinon en bas
@@ -13178,10 +13197,12 @@ x=Math.max(12,Math.min(W-c.width-12,(r[0]+r[2]-c.width)/2));
 if(H-r[3]>=c.height+26)y=r[3]+14;else if(r[1]>=c.height+26)y=r[1]-c.height-14;else if(W-r[2]>=c.width+26){x=r[2]+14;y=Math.max(12,Math.min(H-c.height-12,(r[1]+r[3]-c.height)/2))}}
 else Object.assign(T.style,{left:W/2+'px',top:H/2+'px',width:0,height:0});
 C.style.left=x/z+'px';C.style.top=y/z+'px'}
+// Un site proche, en pleine nature si possible
+const viPres=()=>{if(!HM)return;const l=bvTrois(HM);return(l.find(x=>x.s.ty!=='fosse')||l[0])?.s};
 function viVa(i,s){if(!VI)return;if(i<0)return;if(i>=VIS.length)return viFin();VI.i=i;const p=VIS[i];
 try{viEcran(p.e);const l=viCibles(p),o=l[0]?.closest('.pane');if(!l.length&&!(p.e==='carte'&&!i))return viVa(i+s,s);
 if(o){const a=o.getBoundingClientRect(),b=l[0].getBoundingClientRect(),z=a.height/o.offsetHeight||1;if(p.e==='mes'||p.e==='site'&&(innerHeight<900||/max|grand/.test(MOD.txt)))o.scrollTop+=(b.top-a.top)/z-16}}catch(e){return viVa(i+s,s)}
-const der=i===VIS.length-1;$('#viC').innerHTML=`<div class="vih"><span class="vib" role="img" aria-label="Étape ${i+1} sur ${VIS.length}">${VIS.map((x,k)=>`<i${k<=i?' class="on"':''}></i>`).join('')}</span>${der?'':'<button type="button" class="vip" data-vi="fin">Passer</button>'}</div><h2 id="viH" tabindex="-1">${viTy(p.t)}</h2><p id="viP">${viTy(p.d)}</p><div class="vin">${i?'<button type="button" class="vir" data-vi="ret">Retour</button>':''}<button type="button" class="vis" data-vi="sui">${der?'C\'est parti':'Suivant'}</button></div>`;
+const der=i===VIS.length-1;$('#viC').innerHTML=`<div class="vih"><span class="vig" aria-hidden="true">${pfAv(PF.av,44)}</span><span class="vib" role="img" aria-label="Étape ${i+1} sur ${VIS.length}">${VIS.map((x,k)=>`<i${k<=i?' class="on"':''}></i>`).join('')}</span>${der?'':'<button type="button" class="vip" data-vi="fin">Passer</button>'}</div><h2 id="viH" tabindex="-1">${viTy(p.t)}</h2><p id="viP">${viTy(p.d)}</p><div class="vin">${i?'<button type="button" class="vir" data-vi="ret">Retour</button>':''}<button type="button" class="vis" data-vi="${der&&viPres()?'pres':'sui'}">${der?viPres()?'Voir un site proche':'C\'est parti':'Suivant'}</button></div>`;
 $('#viC').scrollTop=0;viPose();$('#viH').focus({preventScroll:true})}
 function viDebut(){if(VI)return;$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false');
 // Un formulaire en cours ne doit pas être perdu
@@ -13189,12 +13210,105 @@ if(!$('#myv').hidden&&[...$('#myv').querySelectorAll('input[type=text],input[typ
 if(!$('#myv').hidden)closeMy();if(cur!=null)close();map.stop();
 VI={al:alO,i:0,c:map.getCenter(),z:map.getZoom(),der:S.der};
 document.body.insertAdjacentHTML('beforeend','<dialog id="viS" aria-labelledby="viH" aria-describedby="viP"><div id="viT" class="nu"></div><div id="viC"></div></dialog>');const d=$('#viS');
-d.addEventListener('click',e=>{const a=e.target.closest('[data-vi]')?.dataset.vi;if(a==='sui')viVa(VI.i+1,1);else if(a==='ret')viVa(VI.i-1,-1);else if(a==='fin')viFin()});
+d.addEventListener('click',e=>{const a=e.target.closest('[data-vi]')?.dataset.vi;if(a==='sui')viVa(VI.i+1,1);else if(a==='ret')viVa(VI.i-1,-1);else if(a==='fin')viFin();else if(a==='pres'){const s=viPres();viFin();if(s)open(s.i)}});
 d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();viVa(VI.i+1,1)}else if(e.key==='ArrowLeft'){e.preventDefault();viVa(VI.i-1,-1)}});
 d.addEventListener('cancel',e=>{e.preventDefault();viFin()});d.addEventListener('close',viFin);d.showModal();viVa(0,1);
 if(VI)VI.t=setInterval(viPose,120)}   // suit la feuille qui glisse, la carte qui bouge et la rotation de l'écran
 function viFin(){if(!VI)return;const v=VI;clearInterval(v.t);try{viEcran('carte');map.stop();map.setView(v.c,v.z,{animate:false})}catch(e){}VI=null;S.der=v.der;alO=v.al;const d=$('#viS');if(d){if(d.open)d.close();d.remove()}}
 $('#legend').insertAdjacentHTML('afterbegin','<button type="button" class="viL">Revoir la visite guidée</button>');$('#legend .viL').addEventListener('click',viDebut);
+// ---------- La descente : l'ouverture de l'app. On se met à l'eau, on descend le long du mouillage, il fait sombre, on allume sa lampe et le récif reprend ses couleurs.
+// Une seule image animée (canvas), avec les dessins de « Mon récif » et l'avatar : tout est dessiné une fois, puis déplacé. Passable à tout moment ; une panne mène à l'accueil. Animations réduites : deux images fixes en fondu.
+// Phases : surf (attend « À l'eau ! »), desc, noir (attend un toucher, sinon s'allume seule), lum, fin (attend le bouton).
+let PL=null;
+const PLC=()=>{const m=(x,y,k,t,c)=>rcT(x,y,a2p('M-34 0V-40H34V0z',c||'#f6e6c4',7)+a2p('M-44-38L0-78 44-38z',t,7)+a2p('M-9 0V-22H9V0z','#7a4a2c',5)+`<path d="M16-30h12v12H16z" fill="#ffe48a" stroke="${A2N}" stroke-width="4"/>`,k),a=(x,y,k)=>rcT(x,y,a2p('M-5 0V-30H5V0z','#7a4a2c',5)+a2p('M0-110C34-100 40-60 26-42C16-26-16-26-26-42C-40-60-34-100 0-110z','#3f9a5a',7),k);
+return a2p('M-20 420V210C80 150 190 130 300 190C390 236 450 270 560 262C680 254 740 150 860 130C940 118 1000 140 1020 160V420z','#8fc3a0',7)+a2p('M-20 420V300C90 256 210 262 320 300S560 350 680 318S900 250 1020 270V420z','#5fae72',8)+a(60,300,.9)+a(120,286,.7)+m(212,276,1,'#c4553f')+m(300,300,.8,'#4d7fa8','#fff')+a(362,318,.75)+m(806,284,.95,'#c4553f','#fff')+a(880,276,1)+a(940,278,.75)+m(720,312,.7,'#8a5a38')+a2t('M560 420V340M640 420V340',A2N,12)+a2p('M530 352H690V336H530z','#b07a48',6)},
+PLB=()=>a2t('M0-40V-190',A2N,12)+a2p('M4-186H112V-110H4z','#e02b2b',7)+'<path d="M8-182H34L108-114H82z" fill="#fff"/>'+a2p('M-58-6C-58-48-32-64 0-64S58-48 58-6C58 22 32 40 0 40S-58 22-58-6z','#ff8a3d',8)+a2t('M-55-6H55','#fff',12)+a2t('M-36-36q10-14 24-16','#ffd2a6',7);
+const plTx=()=>[`Sous la surface, un autre monde t'attend.`,`Il est peut-être à deux pas de chez toi.`,`Il fait sombre. Touche l'écran pour allumer ta lampe.`,`Et tout reprend ses couleurs.`,`Des milliers de sites à explorer, et tant d'espèces à rencontrer.`];
+// apres : ce qui suit (l'accueil à la première ouverture, rien si on la revoit)
+function plOuvre(apres){if(PL)return;const red=matchMedia('(prefers-reduced-motion:reduce)').matches,me=PL={ap:apres,p:'surf',t:0,red,T:0,lx:.5,ly:.7,dit:0,vo:0,b:[],gl:0};
+document.body.insertAdjacentHTML('beforeend',`<dialog id="plS" data-p="surf" aria-labelledby="plH"><canvas aria-hidden="true"></canvas><div class="plt"><h2 id="plH" tabindex="-1">On plonge ?<small>Vingt secondes sous l'eau, juste pour toi.</small></h2></div><button type="button" class="plx" data-pl="passe">Passer</button><div class="plb"><button type="button" class="plg" data-pl="va">À l'eau !</button><button type="button" class="plr" data-pl="voix">${ONS(JEVI)}<span>Avec la voix</span></button></div></dialog>`);
+const d=me.d=$('#plS'),cv=me.cv=d.querySelector('canvas');
+d.addEventListener('click',e=>{const a=e.target.closest('[data-pl]')?.dataset.pl;if(a==='passe')plFin();else if(a==='va'||a==='voix'){me.vo=a==='voix';plDesc()}else if(a==='go')plFin();else if(a==='lampe')plLampe()});
+d.addEventListener('cancel',e=>{e.preventDefault();plFin()});
+const vise=e=>{const r=cv.getBoundingClientRect();me.vx=(e.clientX-r.left)/r.width;me.vy=(e.clientY-r.top)/r.height;me.main=me.T};
+cv.addEventListener('pointerdown',e=>{vise(e);if(me.p==='noir')plLampe();else if(me.p==='lum'||me.p==='fin')plBul(me.vx*innerWidth,me.vy*innerHeight,5)});cv.addEventListener('pointermove',e=>{if(e.pressure||e.pointerType==='mouse')vise(e)});
+d.showModal();$('#plH').focus({preventScroll:true});plPret().then(()=>{if(PL===me){plTaille();plPas(performance.now())}}).catch(()=>{if(PL===me)plFin()})}
+// Les dessins : ceux de la surface d'abord, puis ceux du fond pendant qu'on lit le premier écran
+async function plPret(){const m=PL,W=innerWidth,H=innerHeight,dp=Math.min(2,devicePixelRatio||1),I=m.I={};m.k=H*.62/RCH;const k=m.k*dp,ks=Math.max(W,700)/1000*dp,la=Math.min(W*.44,H*.24),ps=av2(PF.av,{sc:'pied',fond:0,mv:0}).replace(/^<svg[^>]*>|<\/svg>$/g,'');m.la=la;
+const bi={...PFD,fo:1,pe:3,c2:3,pa:3,ma:'d',to:'n'},bs=av2(bi,{sc:'pied',fond:0,mv:0}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+[I.cote,I.bou,I.av,I.bul,I.bin]=await Promise.all([rcImg('pl-cote',[0,40,1000,380],PLC(),ks),rcImg('pl-bou',[-70,-200,200,250],PLB(),dp*.5),rcImg('pl-av'+JSON.stringify(PF.av||0),[0,0,1000,1900],ps,la*dp/1000),rcImg('pl-bul',[-24,-24,48,48],a2b(0,0,20),dp),rcImg('pl-bin',[0,0,1000,1900],bs,la*.8*dp/1000)]);
+const f=rcFond(),i=f.indexOf('</g>')+4,j=f.indexOf('</defs>')+7,suite=(async()=>{I.fond=await rcImg('pl-fond'+acEau(),[0,220,RCW,RCH-220],f.slice(0,j)+f.slice(i),k);I.ray=await rcImg('rayons',[0,0,RCW,930],rcRay(),dp*.4);
+const de=RCO.map(o=>o[0]).filter(x=>!'barque amphore'.includes(x)),an=['tor','dau','med','sei','pou','cre','cra','eto','mur','hip','ber'];await Promise.all([...de.map(async x=>I['d-'+x]=await rcImg('d-'+x,RCD[x].slice(0,4),RCD[x][4],k*RCO.find(o=>o[0]===x)[3])),...an.map(async x=>I[x]=await rcImg('a-'+x,rcBo,rcCt(x,RCA[x][2]),k*RCA[x][2]/100*1.15,1)),rcImg('d-barque',RCD.barque.slice(0,4),RCD.barque[4],k*1.15).then(v=>I.epave=v),...['#ffd34d','#ff8a3d','#8fd0e6'].map(async(c,n)=>I['p'+n]=await rcImg('p'+n,[-92,-70,170,130],a2poi(0,0,1,c),k*.5))]);m.pret=1})();suite.catch(()=>{m.panne=1})}
+function plTaille(){const m=PL,W=m.W=innerWidth,H=m.H=innerHeight,dp=m.dp=Math.min(2,devicePixelRatio||1);m.cv.width=W*dp;m.cv.height=H*dp;m.g=m.cv.getContext('2d');m.k=H*.62/RCH;m.D=H*3.3;const n=m.nu=m.nu||document.createElement('canvas');n.width=Math.ceil(W/4);n.height=Math.ceil(H/4)}
+const plBul=(x,y,n)=>{const m=PL;for(let i=0;i<n&&m.b.length<70;i++)m.b.push({x:x+(Math.random()-.5)*46,y:y+m.cam+(Math.random()-.5)*20,r:3+Math.random()*9,v:60+Math.random()*90,n:m.T,a:Math.random()*6})};
+function plTexte(t,b){const m=PL,z=m.d.querySelector('.plt');z.innerHTML=`<p id="plH" role="status">${t}</p>`;z.classList.remove('va');void z.offsetWidth;z.classList.add('va');if(b!=null)m.d.querySelector('.plb').innerHTML=b;
+if(m.vo){const n=++m.dit;m.par=1;const ok=()=>{if(PL===m&&m.dit===n)m.par=0};setTimeout(()=>{if(PL===m&&m.dit===n&&!m.fi)jeDis([z.firstElementChild],ok)},80);setTimeout(ok,9000)}}
+const plVa=p=>{PL.p=p;PL.t=0;PL.d.dataset.p=p};
+function plDesc(){const m=PL;if(m.p!=='surf')return;snd('ouverture');plAmb();const go=()=>{if(PL!==m)return;if(m.panne)return plFin();if(!m.pret)return setTimeout(go,80);plVa('desc');m.d.querySelector('.plx').focus({preventScroll:true});m.x=0;plTexte(plTx()[0],'');plBul(m.W/2,m.H*.5,30);if(m.red){m.cv.style.opacity=0;setTimeout(()=>{if(PL===m){m.cale=1;m.cv.style.opacity=1}},600)}};go()}
+function plLampe(){const m=PL;if(m.p!=='noir')return;plVa('lum');snd('mousqueton');plTexte(plTx()[3],'');setTimeout(()=>{if(PL===m)snd('dauphin')},1500)}
+// La mer pendant la descente, selon les réglages de sons ; à la fin, l'ambiance de l'onglet revient
+function plAmb(){if(snMo==='non')return;snLit();snCh='mer';snAmb()}
+const plSm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+function plPas(n){const m=PL;if(!m||!m.d.isConnected)return;m.q=requestAnimationFrame(plPas);if(document.hidden){m.n=0;return}if(m.fige)return;if(m.n&&n-m.n<15)return;const dt=Math.min(.05,(n-(m.n||n))/1000);m.n=n;if(innerWidth!==m.W||innerHeight!==m.H)plTaille();m.T+=dt;m.t+=dt;
+const P=m.p,X=plTx();if(P==='desc'){if(!m.x&&m.t>4.4&&!m.par){m.x=1;plTexte(X[1])}if(m.t>9&&m.x&&!m.par){plVa('noir');plTexte(X[2],'<button type="button" class="plg" data-pl="lampe">Allumer ma lampe</button>')}}
+else if(P==='noir'){if(m.t>6&&!m.par)plLampe()}else if(P==='lum'){if(m.t>3.4&&!m.par&&!m.y){m.y=1;plTexte(X[4],'')}if(m.t>6&&m.y&&!m.par){plVa('fin');m.d.querySelector('.plb').innerHTML='<button type="button" class="plg" data-pl="go">Commencer l\'aventure</button>';m.d.querySelector('.plx').hidden=true;m.d.querySelector('.plg').focus({preventScroll:true})}}
+if(PL===m)plDess()}
+function plDess(){const m=PL,{g,W,H,dp,D,I,T,k,la}=m,P=m.p,mv=!m.red,ap=P==='surf'?0:P==='desc'?m.t:99;
+const u=m.red?(m.cale?1:0):plSm(ap/9),c0=-H*.47,c1=D-H,cam=m.cam=c0+(c1-c0)*u,sur=-cam,fo=Math.max(0,Math.min(1,(cam+H*.4)/(D-H*.6))),lum=P==='lum'?m.t:P==='fin'?9:-1;
+const met=(s,x,y,a,f=1,r=0,sy=1,z=1)=>{if(!s)return;g.save();g.globalAlpha=z;g.translate(x,y);if(r)g.rotate(r);g.scale(a*f,a*sy);g.drawImage(s.v,s.x,s.y,s.w,s.h);g.restore()};
+g.setTransform(dp,0,0,dp,0,0);g.globalAlpha=1;
+// Eau, de plus en plus sombre
+const e=g.createLinearGradient(0,sur,0,sur+D);e.addColorStop(0,'#7fd6e8');e.addColorStop(.16,'#3fa3c4');e.addColorStop(.5,'#1c6a90');e.addColorStop(1,'#0c3a58');g.fillStyle=e;g.fillRect(0,0,W,H);
+// Ciel, soleil, village et bouée
+if(sur>-60){const s=g.createLinearGradient(0,0,0,sur);s.addColorStop(0,'#8fd0f0');s.addColorStop(1,'#fdf3d3');g.fillStyle=s;g.fillRect(0,0,W,Math.max(0,sur));g.fillStyle='rgba(255,226,120,.35)';g.beginPath();g.arc(W*.8,sur-H*.33,58,0,7);g.fill();g.fillStyle='#ffe27a';g.beginPath();g.arc(W*.8,sur-H*.33,36,0,7);g.fill();
+const cw=Math.max(W,700);g.drawImage(I.cote.v,(W-cw)/2,sur-cw*.38+10,cw,cw*.38)}
+// Rayons
+if(I.ray){const a=Math.max(0,.95-fo*.9)*(mv?.8+.2*Math.sin(T*.8):.9);g.globalAlpha=a;const y=Math.max(sur,-H*.1);if(sur<H){g.save();g.beginPath();g.rect(0,Math.max(0,sur),W,H);g.clip();g.drawImage(I.ray.v,-W*.1,y,W*1.2,H*1.15);g.restore()}g.globalAlpha=1}
+// Surface : une vague, vue de dessous et de dessus
+if(sur>-40){g.beginPath();for(let x=-10;x<=W+10;x+=10)g.lineTo(x,sur+Math.sin(x*.028+T*1.5*mv)*5+Math.sin(x*.011-T*mv)*4);g.lineWidth=9;g.strokeStyle='#13212e';g.stroke();g.lineWidth=4;g.strokeStyle='#eafcff';g.stroke()}
+// Mouillage : la corde donne la vitesse
+const bx=W/2+la*.98,rem=mv?Math.sin(T*1.3)*4:0;g.lineCap='round';g.lineWidth=7;g.strokeStyle='#13212e';g.beginPath();g.moveTo(bx,sur+10);g.lineTo(bx-10,sur+D-H*.12);g.stroke();g.lineWidth=3;g.strokeStyle='#e9d9a8';g.setLineDash([12,5]);g.stroke();g.setLineDash([]);if(sur>-80)met(I.bou,bx,sur+rem-2,.5,1,mv?Math.sin(T*1.1)*.06:0);
+if(m.pret&&P!=='surf'){
+// En pleine eau, à plusieurs distances
+const loin=(y,p)=>y*D-cam*p-(c1*(1-p))*.0;
+for(let i=0;i<9;i++){const z=.3+i%3*.14,y=sur+D*(.2+(i*37%50)/100),d=i%2?-1:1,x=((T*(26+i%4*9)*(mv?1:0)+i*149)%(W+160))-80;if(y>-60&&y<H+60)met(I['p'+i%3],d>0?x:W-x,y+Math.sin(T+i)*6*mv,z,d)}
+{const y=sur+D*.33;if(y>-200&&y<H+200)met(I.tor,W*.2+Math.sin(T*.5)*20*mv+T*6*mv%60,y,k*2.3*1.05,1,-.12+Math.sin(T)*.05*mv,1,.98)}
+{const y=sur+D*.47;if(y>-200&&y<H+200){met(I.med,W*.84,y+Math.sin(T*1.6)*8*mv,k*1.9,1,0,1+.06*Math.sin(T*3)*mv,.95);met(I.med,W*.66,y+90+Math.sin(T*1.4+2)*8*mv,k*1.1,1,0,1+.06*Math.sin(T*3+1)*mv,.7)}}
+// Le récif : une image, répétée en miroir sur grand écran
+const bas=sur+D,y0=bas-RCH*k;if(y0<H){const rw=RCW*k,n=Math.ceil((W/rw-1)/2-.001);
+{const w=2.1*k;met(I.epave,W/2-rw*.23,bas-760*k-(1-u)*H*.12,k*1.15,1,-.08,1,.55)}
+for(let i=-n;i<=n;i++){const x=W/2+i*rw;g.save();g.translate(x,0);if(i%2)g.scale(-1,1);g.drawImage(I.fond.v,-rw/2-.5,y0+220*k,rw+1,(RCH-220)*k);g.restore()}
+const pl=(X)=>W/2+(X-500)*k;
+for(let i=-n;i<=n;i++)for(const o of RCO){const s=I['d-'+o[0]];if(!s||o[0]==='ancre'&&i)continue;if(i&&(o[0]==='coffre'||o[0]==='lanterne'))continue;const f=i%2?-1:1,x=o[0]==='ancre'?bx-10:W/2+i*rw+(o[1]-500)*k*f,v=mv&&o[4]?Math.sin(T*1.1+o[1])*o[4]:0;g.save();g.translate(x,y0+o[2]*k);g.transform(f*o[3]*k,0,-v*o[3]*k,o[3]*k,0,0);g.drawImage(s.v,s.x,s.y,s.w,s.h);g.restore()}
+const vie=lum<0?0:plSm(lum/2.5);for(const x of['mur','hip','sei','pou','cre','eto','cra','ber']){const o=rcOu(x,mv?T:3);met(I[x],pl(o.X),y0+o.Y*k,o.s/100*k*1.15,o.fx||1,o.r,o.sy);}
+}
+if(lum>=0){const v=(mv?Math.max(0,lum-1.1):2.2)/4.4;const q=P==='fin'?(m.fz=(m.fz||0)+.016*mv):0,x=P==='fin'?W*.5+Math.cos(q*.5+.4)*W*.34:-90+v*(W*.5+90+W*.32),y=H*.4+(P==='fin'?Math.sin(q)*16:-Math.sin(v*3)*H*.06),f=P==='fin'&&Math.sin(q*.5+.4)>0?1:-1;met(I.dau,x,y,k*2.5,f===1?1:-1,mv?Math.cos(T*2)*.06:0)}}
+// L'avatar : à la surface la tête dehors, puis il descend ; au fond il se pose un peu à gauche
+const av=I.av,ah=la*1.9,fin=plSm((ap-6.5)/2.5),ax=W/2-fin*W*.0,ay0=sur-ah*.13,ay=m.red?(m.cale?H*.3:ay0):ap>50?H*.3:ay0+(H*.3-ay0)*plSm(ap/1.6),sc=la/1000*(1-.24*fin),ro=mv?Math.sin(T*1.4)*.035:0,by=mv?Math.sin(T*1.7)*5:0;
+const ex=ax+la*.27*(1-.24*fin),ey=ay+by+la*(1-.24*fin)*1.05;
+// Obscurité, percée par la lampe
+let ob=plSm((fo-.35)/.5)*.8;if(lum>=0)ob*=1-plSm((lum-2.2)/2.4)*.96;
+const cible=()=>{if(m.vx!=null&&(m.p==='fin'||T-(m.main||-9)<1.6))return[m.vx*W,m.vy*H];const s=lum<0?0:lum;return[W*(.5+.3*Math.sin(s*1.5-1.2)*mv),H*.76]};
+if(lum>=0){const[tx,ty]=cible();m.lx+=(tx/W-m.lx)*.12;m.ly+=(ty/H-m.ly)*.12}
+const lx=m.lx*W,ly=m.ly*H,rl=lum<0?0:m.red?Math.max(W,H)*1.2:Math.min(W,H)*.34*plSm(lum/.35)+Math.max(W,H)*1.1*plSm((lum-2)/2.6);
+if(m.red&&lum>=0)ob*=1-plSm(lum/1.2);
+if(lum>1.8){const z=plSm((lum-1.8)/3)*.5,h=g.createLinearGradient(0,0,0,H);h.addColorStop(0,`rgba(120,220,240,${z})`);h.addColorStop(.75,`rgba(70,180,215,${z*.45})`);h.addColorStop(1,'rgba(70,180,215,0)');g.fillStyle=h;g.fillRect(0,0,W,H)}
+if(ob>.01){const q=m.nu.getContext('2d'),a=m.nu.width,b=m.nu.height;q.globalCompositeOperation='source-over';q.clearRect(0,0,a,b);const og=q.createLinearGradient(0,0,0,b);og.addColorStop(0,'rgba(4,26,46,.55)');og.addColorStop(.6,'rgba(3,17,32,1)');og.addColorStop(1,'rgba(2,12,24,1)');q.fillStyle=og;q.fillRect(0,0,a,b);if(rl>1){q.globalCompositeOperation='destination-out';const h=q.createRadialGradient(lx/4,ly/4,rl*.08,lx/4,ly/4,rl/4);h.addColorStop(0,'rgba(0,0,0,1)');h.addColorStop(.7,'rgba(0,0,0,.92)');h.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=h;q.fillRect(0,0,a,b)}g.globalAlpha=ob;g.drawImage(m.nu,0,0,W,H);g.globalAlpha=1}
+if(lum>=0){const a=Math.atan2(ly-ey,lx-ex),l=Math.hypot(lx-ex,ly-ey),w=Math.min(W,H)*.2,z=(m.red?.0:.5)*plSm(lum/.3)*(1-.75*plSm((lum-3)/2));if(z>.01){g.save();g.globalCompositeOperation='lighter';g.translate(ex,ey);g.rotate(a);const c=g.createLinearGradient(0,0,l,0);c.addColorStop(0,`rgba(255,244,190,${z})`);c.addColorStop(1,'rgba(255,244,190,0)');g.fillStyle=c;g.beginPath();g.moveTo(0,-7);g.lineTo(l,-w);g.lineTo(l,w);g.lineTo(0,7);g.fill();g.restore()}}
+{const q=sc*.78,bi=I.bin;g.save();g.translate(ax-la*.84*(1-.2*fin),ay+ah*.16*(1-u*.4)+(mv?Math.sin(T*1.5+1.7)*5:0));g.rotate(mv?Math.sin(T*1.2+2)*.04:0);g.scale(q,q);g.translate(-500,0);g.drawImage(bi.v,bi.x,bi.y,bi.w,bi.h);g.restore()}
+g.save();g.translate(ax,ay+by);g.rotate(ro);g.scale(sc,sc);g.translate(-500,0);if(P==='surf'){g.globalAlpha=1}g.drawImage(av.v,av.x,av.y,av.w,av.h);g.restore();
+if(lum>=0){const a=Math.atan2(ly-ey,lx-ex);g.save();g.translate(ex,ey);g.rotate(a);g.fillStyle='#ffd56b';g.strokeStyle='#13212e';g.lineWidth=3;g.beginPath();g.roundRect(-16,-6,26,12,4);g.fill();g.stroke();g.beginPath();g.roundRect(8,-9,10,18,3);g.fillStyle='#fff6c8';g.fill();g.stroke();g.restore()}
+// L'eau passe devant le corps à la surface
+if(P==='surf'||sur>0){g.globalAlpha=.32;g.fillStyle='#4fb4d0';g.fillRect(0,Math.max(0,sur+3),W,H);g.globalAlpha=1}
+// Bulles : la respiration, et celles du plongeon
+if(mv){if(P!=='surf'&&(m.gl+=.016)>2.6){m.gl=0;plBul(ax+la*.12,ay+la*.35,7)}m.b=m.b.filter(b=>{const a=T-b.n,y=b.y-m.cam-a*b.v;if(y<Math.max(-20,sur+4)||a>9)return false;const r=b.r*(1+a*.12);g.globalAlpha=Math.min(1,a*5);g.drawImage(I.bul.v,b.x+Math.sin(a*3+b.a)*7-r,y-r,r*2,r*2);return true});g.globalAlpha=1;
+g.fillStyle='rgba(230,250,255,.5)';if(P!=='surf')for(let i=0;i<26;i++){const y=((i*97-cam*(.75+i%4*.12))%H+H)%H;if(y>sur)g.fillRect((i*61+Math.sin(T*.5+i)*12)%W,y,1.5+i%3*.7,1.5+i%3*.7)}}}
+function plFin(){const m=PL;if(!m||m.fi)return;m.fi=1;vxTaire();if(snCh==='mer'){snCh='';snAmb()}
+const d=m.d,ote=()=>{cancelAnimationFrame(m.q);if(d.open)d.close();d.remove();if(PL===m)PL=null};
+if(!m.ap){d.classList.add('part');setTimeout(ote,m.red?0:450);return}
+// L'accueil s'ouvre devant le récif, qui reste en décor puis s'efface avec lui
+m.fige=1;d.querySelectorAll('.plt,.plb,.plx').forEach(e=>e.remove());m.ap();const b=$('#bvn');if(!b)return ote();b.addEventListener('close',()=>{d.classList.add('part');setTimeout(ote,m.red?0:450)})}
+$('#legend .viL').insertAdjacentHTML('afterend','<button type="button" class="viL" id="plRe">Revoir la descente</button>');$('#plRe').addEventListener('click',()=>{$('#legend').hidden=true;$('#vLeg').setAttribute('aria-expanded','false');plOuvre(null)});
 // ---------- Le jeu à plusieurs, sans compte. Deux idées séparées :
 // 1. Le groupe : un lien fusionne ce que chacun reconnaît (sous l'eau ou au quiz). JE.eq = [{id, n, a:mascotte, m:{numéro:{n, d:horodatage, e:[codes d'espèces], t:[types de lieux]}}}]. On montre le total commun, jamais la part de chacun.
 //    Le lien contient tout le groupe connu : pour chaque membre, la version la plus récente gagne. Il suffit donc de renvoyer le dernier lien dans la conversation.
