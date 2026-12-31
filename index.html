@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://ibasemaps-api.arcgis.com https://geoservices.wallonie.be https://upload.wikimedia.org https://thumb.wikimedia.org https://scubatrotter-photos.scubatrotter.workers.dev; connect-src 'self' https://vincemarco.github.io/voix-1/ https://vincemarco.github.io/voix-2/ https://vincemarco.github.io/voix-3/ https://cloudflareinsights.com/cdn-cgi/rum https://ibasemaps-api.arcgis.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://commons.wikimedia.org https://api.met.no https://wmts.marine.copernicus.eu https://tiles.openfreemap.org https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://scubatrotter-avis.scubatrotter.workers.dev https://scubatrotter-decouvrir.scubatrotter.workers.dev https://scubatrotter-photos.scubatrotter.workers.dev; font-src 'self'; media-src 'self' https://vincemarco.github.io/voix-1/ https://vincemarco.github.io/voix-2/ https://vincemarco.github.io/voix-3/ blob: data:; worker-src 'self' blob:; child-src blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* Adresse : DMV = ancienne, DMN = nouvelle, DMO = 1 quand la nouvelle répond. Une personne sans rien à l'ancienne adresse passe directement à la nouvelle, avec son lien. */
-const DMV='https://vincemarco.github.io',DMN='https://scubatrotter.com',DMO=0,DMI=location.hash,DMW=window.open.bind(window);   // DMW : l'app remplace window.open par sa propre fonction open
+const DMV='https://vincemarco.github.io',DMN='https://scubatrotter.com',DMO=1,DMI=location.hash,DMW=window.open.bind(window);   // DMW : l'app remplace window.open par sa propre fonction open
 if(location.hash.length<2){document.documentElement.classList.add('ouv');setTimeout(()=>document.documentElement.classList.remove('ouv'),6000)}
 if(DMO&&location.hostname===DMV.slice(8)&&navigator.onLine&&navigator.standalone!==true&&!matchMedia('(display-mode: standalone)').matches){let n=0;try{n=localStorage.length}catch(e){}if(!n)location.replace(DMN+'/'+location.hash)}</script>
 <title>ScubaTrotter</title>
@@ -14,10 +14,11 @@ if(DMO&&location.hostname===DMV.slice(8)&&navigator.onLine&&navigator.standalone
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ScubaTrotter">
 <meta property="og:locale" content="fr_BE">
-<meta property="og:url" content="https://vincemarco.github.io/">
+<meta property="og:url" content="https://scubatrotter.com/">
+<link rel="canonical" href="https://scubatrotter.com/">
 <meta property="og:title" content="ScubaTrotter : l'aventure commence près de chez toi">
 <meta property="og:description" content="Trouve ta prochaine plongée : carrières, lacs, mers, épaves et grottes, avec accès, trajet et sécurité pour chaque site.">
-<meta property="og:image" content="https://vincemarco.github.io/icons/partage.jpg">
+<meta property="og:image" content="https://scubatrotter.com/icons/partage.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -12877,7 +12878,7 @@ function grIdAct(q){const t=norm(q).replace(/[’`]/g,"'").trim();
 if(/\bon a plonge\b|\bvoyages?\b|\bpartir\b/.test(t))return null;
 if(/\b(?:cree\w*|creer|nouve(?:l|au|lle)|lance\w*|forme\w*|monte\w*|fonde\w*) (?:moi )?(?:(?:un|une|mon|ma|notre) )?(?:nouve(?:l|au|lle) )?(?:equipage|groupe)\b/.test(t))return{t:'',f:()=>{grRet=null;jeEqForm()}};
 if(/\b(?:mes|mon|nos|notre) (?:groupes?|equipages?)\b|\b(?:ou sont|voir|montre|ouvre|rejoin\w*) (?:mes |les |un |le )?(?:groupes?|equipages?)\b|^groupes?$/.test(t))return{t:'Voici ta palanquée',f:()=>grOuvre(null)};return null}
-const VER='31/12/2026 (nouvelle adresse)';
+const VER='31/12/2026 (ancienne adresse)';
 {const v=$('#ver');v.innerHTML=`Version du ${VER} · ${S.length} sites (${S.filter(s=>s.nopin).length} sites SMPE sans repère : ils partent de la base du club).`;
 if('serviceWorker' in navigator&&navigator.serviceWorker.controller){v.insertAdjacentHTML('beforeend',' <button class="pill" type="button" id="upd" style="height:34px;margin-top:8px">Forcer la mise à jour</button><br>Utilisable sans réseau : fiches, recherche, filtres et plan des zones déjà regardées.');
 $('#upd').addEventListener('click',async()=>{if(!await checkNet()){toast('Pas de réseau : mise à jour impossible');return}toast('Mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.filter(k=>!/^plongee-(?:tuiles|packs)/.test(k)).map(k=>caches.delete(k)))}catch(e){}location.reload()})}}
